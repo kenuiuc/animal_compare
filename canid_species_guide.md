@@ -4,7 +4,7 @@
 
 The following diagram shows the evolutionary relationships between foxes, coyotes, and wolves within the Canidae family:
 
-![Canid Family Tree](canid_family_tree.png)
+![Canid Family Tree](output/diagrams/canid_family_tree.png)
 
 *The taxonomic classification reveals that while all three are canids, they have different levels of evolutionary relatedness.*
 
@@ -14,7 +14,7 @@ The following diagram shows the evolutionary relationships between foxes, coyote
 
 ### Gray Wolf (*Canis lupus*)
 
-![Gray Wolf](gray_wolf.jpg)
+![Gray Wolf](output/images/gray_wolf.jpg)
 
 **Physical Characteristics:**
 - **Size**: 30-80 kg (66-176 lbs), largest of the three
@@ -38,7 +38,7 @@ The following diagram shows the evolutionary relationships between foxes, coyote
 
 ### Coyote (*Canis latrans*)
 
-![Coyote](coyote.jpg)
+![Coyote](output/images/coyote.jpg)
 
 **Physical Characteristics:**
 - **Size**: 7-25 kg (15-55 lbs), medium-sized
@@ -62,7 +62,7 @@ The following diagram shows the evolutionary relationships between foxes, coyote
 
 ### Red Fox (*Vulpes vulpes*)
 
-![Red Fox](red_fox.jpg)
+![Red Fox](output/images/red_fox.jpg)
 
 **Physical Characteristics:**
 - **Size**: 3-14 kg (6.5-31 lbs), smallest of the three
@@ -102,7 +102,7 @@ The following diagram shows the evolutionary relationships between foxes, coyote
 
 ## 📈 Comparative Analysis
 
-![Comparative Characteristics](canid_comparison.png)
+![Comparative Characteristics](output/diagrams/canid_comparison.png)
 
 *This chart shows how the three species differ across key behavioral and ecological dimensions.*
 

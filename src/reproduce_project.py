@@ -15,7 +15,7 @@ def run_command(command, description):
     print(f"Running: {command}")
 
     try:
-        result = subprocess.run(command, shell=True, capture_output=True, text=True, cwd='/home/ken/personal_repo/agent_demo')
+        result = subprocess.run(command, shell=True, capture_output=True, text=True, cwd='/home/ken/personal_repo/agent_demo/src')
 
         if result.stdout:
             print("📤 Output:")
@@ -80,7 +80,7 @@ def main():
     print("4. Create the final species guide")
 
     # Change to project directory
-    os.chdir('/home/ken/personal_repo/agent_demo')
+    os.chdir('/home/ken/personal_repo/agent_demo/src')
 
     # Check prerequisites
     if not check_prerequisites():
@@ -120,15 +120,15 @@ def main():
 
     # Check final outputs
     expected_files = [
-        'canid_family_tree.png',
-        'canid_comparison.png',
-        'gray_wolf.jpg',
-        'coyote.jpg',
-        'red_fox.jpg',
-        'cv_verification_results.json',
-        'canid_species_guide.md'
+        '../output/diagrams/canid_family_tree.png',
+        '../output/diagrams/canid_comparison.png', 
+        '../output/images/gray_wolf.jpg',
+        '../output/images/coyote.jpg',
+        '../output/images/red_fox.jpg',
+        '../output/reports/cv_verification_results.json',
+        '../canid_species_guide.md'
     ]
-
+    
     print(f"\n📁 Checking output files:")
     files_present = 0
     for filename in expected_files:

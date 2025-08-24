@@ -174,9 +174,9 @@ class CanidSpeciesVerifier:
         print("=" * 70)
 
         species_files = [
-            ('gray_wolf.jpg', 'wolf'),
-            ('coyote.jpg', 'coyote'),
-            ('red_fox.jpg', 'fox')
+            ('../output/images/gray_wolf.jpg', 'wolf'),
+            ('../output/images/coyote.jpg', 'coyote'),
+            ('../output/images/red_fox.jpg', 'fox')
         ]
 
         all_results = {}
@@ -240,10 +240,10 @@ def main():
     results = verifier.verify_all_canid_images()
 
     # Save detailed results
-    with open('cv_verification_results.json', 'w') as f:
+    with open('../output/reports/cv_verification_results.json', 'w') as f:
         json.dump(results, f, indent=2, default=str)
 
-    print(f"\n💾 Detailed results saved to 'cv_verification_results.json'")
+    print(f"\n💾 Detailed results saved to 'output/reports/cv_verification_results.json'")
 
     return results
 

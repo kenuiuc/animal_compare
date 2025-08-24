@@ -5,8 +5,8 @@ echo "🔍 CANID PROJECT STATUS CHECK"
 echo "=============================="
 
 echo ""
-echo "📁 Checking required files:"
-files=("canid_family_tree.py" "canid_species_guide.md" "wikipedia_api_download.py" "cv_image_verification.py" "reproduce_project.py")
+echo "📁 Checking required source files:"
+files=("canid_family_tree.py" "../canid_species_guide.md" "wikipedia_api_download.py" "cv_image_verification.py" "reproduce_project.py")
 
 for file in "${files[@]}"; do
     if [ -f "$file" ]; then
@@ -18,8 +18,8 @@ for file in "${files[@]}"; do
 done
 
 echo ""
-echo "🖼️ Checking generated images:"
-images=("canid_family_tree.png" "canid_comparison.png" "gray_wolf.jpg" "coyote.jpg" "red_fox.jpg")
+echo "🖼️ Checking generated images and diagrams:"
+images=("../output/diagrams/canid_family_tree.png" "../output/diagrams/canid_comparison.png" "../output/images/gray_wolf.jpg" "../output/images/coyote.jpg" "../output/images/red_fox.jpg")
 
 for img in "${images[@]}"; do
     if [ -f "$img" ]; then
@@ -32,10 +32,10 @@ done
 
 echo ""
 echo "📄 Checking verification results:"
-if [ -f "cv_verification_results.json" ]; then
+if [ -f "../output/reports/cv_verification_results.json" ]; then
     echo "✅ CV verification results found"
     echo "📊 Verification summary:"
-    grep -E '"verified":|"confidence":|"expected_species":' cv_verification_results.json | head -9
+    grep -E '"verified":|"confidence":|"expected_species":' ../output/reports/cv_verification_results.json | head -9
 else
     echo "❌ CV verification results missing"
 fi
@@ -45,7 +45,7 @@ echo "🎯 Project completeness check:"
 total_files=0
 present_files=0
 
-all_required=("canid_family_tree.py" "canid_species_guide.md" "wikipedia_api_download.py" "cv_image_verification.py" "canid_family_tree.png" "canid_comparison.png" "gray_wolf.jpg" "coyote.jpg" "red_fox.jpg" "cv_verification_results.json")
+all_required=("canid_family_tree.py" "../canid_species_guide.md" "wikipedia_api_download.py" "cv_image_verification.py" "../output/diagrams/canid_family_tree.png" "../output/diagrams/canid_comparison.png" "../output/images/gray_wolf.jpg" "../output/images/coyote.jpg" "../output/images/red_fox.jpg" "../output/reports/cv_verification_results.json")
 
 for file in "${all_required[@]}"; do
     total_files=$((total_files + 1))

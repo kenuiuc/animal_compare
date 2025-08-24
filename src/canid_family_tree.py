@@ -215,16 +215,14 @@ def create_comparative_chart():
 if __name__ == "__main__":
     # Create and save the family tree
     fig1 = create_canid_family_tree()
-    fig1.savefig('/home/ken/personal_repo/agent_demo/canid_family_tree.png',
+    fig1.savefig('../output/diagrams/canid_family_tree.png',
                 dpi=300, bbox_inches='tight', facecolor='white')
 
     # Create and save the comparison chart
     fig2 = create_comparative_chart()
-    fig2.savefig('/home/ken/personal_repo/agent_demo/canid_comparison.png',
+    fig2.savefig('../output/diagrams/canid_comparison.png',
                 dpi=300, bbox_inches='tight', facecolor='white')
 
-    print("✅ Family tree diagram saved as 'canid_family_tree.png'")
-    print("✅ Comparison chart saved as 'canid_comparison.png'")
-
-    # Show the plots
+    print("✅ Family tree diagram saved as 'output/diagrams/canid_family_tree.png'")
+    print("✅ Comparison chart saved as 'output/diagrams/canid_comparison.png'")    # Show the plots
     plt.show()

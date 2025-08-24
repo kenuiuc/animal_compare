@@ -37,11 +37,14 @@ Results saved in `cv_verification_results.json` with detailed confidence scores 
 ## 🚀 Quick Start - Full Reproduction
 
 ```bash
-# Run complete reproduction workflow
-python reproduce_project.py
+# Run complete reproduction workflow (easiest method)
+./run.sh
+
+# Alternative: run from src directory
+cd src && ./reproduce_project.py
 
 # Check project status
-./check_project_status.sh
+./run.sh status
 
 # View the final guide
 # Open canid_species_guide.md in any markdown viewer
@@ -49,25 +52,22 @@ python reproduce_project.py
 
 ## 📋 Step-by-Step Reproduction
 
-### 1. Generate Diagrams
+### Option 1: Using Launcher Script (Recommended)
 ```bash
-python canid_family_tree.py
+./run.sh reproduce    # Complete workflow
+./run.sh diagrams     # Generate diagrams only
+./run.sh images       # Download images only
+./run.sh verify       # Run CV verification only
+./run.sh status       # Check project status
 ```
-Creates taxonomic tree and comparison charts.
 
-### 2. Download Verified Images
+### Option 2: Manual Steps
 ```bash
-python wikipedia_api_download.py
-```
-Uses Wikipedia Commons API to download scientifically accurate images.
-
-### 3. Run CV Verification
-```bash
-python cv_image_verification.py
-```
-Verifies downloaded images using computer vision models.
-
-## 🧬 Key Insights
+cd src
+python canid_family_tree.py          # Generate diagrams
+python wikipedia_api_download.py     # Download images
+python cv_image_verification.py      # Run CV verification
+```## 🧬 Key Insights
 
 ### Taxonomic Relationships:
 - **Wolves and Coyotes**: Very closely related (same genus: *Canis*)
@@ -82,18 +82,20 @@ Verifies downloaded images using computer vision models.
 ## 📁 Project Structure
 
 ```
-├── canid_family_tree.py          # Main diagram generator
-├── canid_species_guide.md         # 📄 MAIN DELIVERABLE
-├── wikipedia_api_download.py      # Image downloader with API
-├── cv_image_verification.py      # Computer vision verification
-├── reproduce_project.py          # Complete reproduction script
-├── check_project_status.sh       # Status verification
-├── canid_family_tree.png         # Taxonomic diagram
-├── canid_comparison.png          # Species comparison chart
-├── gray_wolf.jpg                 # Verified wolf image (96.6% confidence)
-├── coyote.jpg                    # Verified coyote image (99.9% confidence)
-├── red_fox.jpg                   # Verified fox image (99.9% confidence)
-└── cv_verification_results.json  # Detailed CV results
+agent_demo/
+├── 📄 README.md                          # This documentation
+├── 📄 canid_species_guide.md            # 🎯 MAIN DELIVERABLE
+├── 📄 run.sh                            # 🚀 Easy launcher script
+├── 📂 src/                               # All source code
+│   ├── canid_family_tree.py             # Diagram generator
+│   ├── wikipedia_api_download.py        # Image downloader
+│   ├── cv_image_verification.py         # CV verification
+│   ├── reproduce_project.py             # Complete workflow
+│   └── check_project_status.sh          # Status checker
+└── 📂 output/                            # Generated content
+    ├── 📂 diagrams/                      # Scientific visualizations
+    ├── 📂 images/                        # Verified photos
+    └── 📂 reports/                       # CV results & metadata
 ```
 
 ## 🔧 Requirements

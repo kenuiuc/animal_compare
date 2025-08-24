@@ -120,17 +120,17 @@ def main():
     species_info = [
         {
             'name': 'Gray Wolf',
-            'filename': 'gray_wolf.jpg',
+            'filename': '../output/images/gray_wolf.jpg',
             'search_terms': ['Canis lupus', 'gray wolf', 'grey wolf', 'wolf portrait']
         },
         {
             'name': 'Coyote',
-            'filename': 'coyote.jpg',
+            'filename': '../output/images/coyote.jpg',
             'search_terms': ['Canis latrans', 'coyote', 'prairie wolf']
         },
         {
             'name': 'Red Fox',
-            'filename': 'red_fox.jpg',
+            'filename': '../output/images/red_fox.jpg',
             'search_terms': ['Vulpes vulpes', 'red fox', 'fox portrait']
         }
     ]
@@ -192,10 +192,10 @@ def main():
             print(f"❌ {filename}: Download failed")
 
     # Save download metadata
-    with open('download_metadata.json', 'w') as f:
+    with open('../output/reports/download_metadata.json', 'w') as f:
         json.dump(successful_downloads, f, indent=2)
 
-    print(f"\n💾 Download metadata saved to 'download_metadata.json'")
+    print(f"\n💾 Download metadata saved to 'output/reports/download_metadata.json'")
     print(f"📈 Successfully downloaded {len(successful_downloads)}/3 images")
 
 if __name__ == "__main__":
