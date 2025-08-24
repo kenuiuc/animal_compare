@@ -9,6 +9,7 @@ import matplotlib.pyplot as plt
 import matplotlib.patches as patches
 from matplotlib.patches import FancyBboxPatch
 import numpy as np
+import os
 
 def create_canid_family_tree():
     """Create a comprehensive taxonomic tree for canids"""
@@ -213,6 +214,9 @@ def create_comparative_chart():
     return fig
 
 if __name__ == "__main__":
+    # Ensure output directories exist
+    os.makedirs('../output/diagrams', exist_ok=True)
+
     # Create and save the family tree
     fig1 = create_canid_family_tree()
     fig1.savefig('../output/diagrams/canid_family_tree.png',

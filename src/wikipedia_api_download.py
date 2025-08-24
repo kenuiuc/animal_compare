@@ -218,6 +218,9 @@ def main():
         else:
             print(f"❌ {filename}: Download failed")
 
+    # Ensure output directories exist
+    os.makedirs('../output/reports', exist_ok=True)
+
     # Save download metadata
     with open('../output/reports/download_metadata.json', 'w') as f:
         json.dump(successful_downloads, f, indent=2)

@@ -28,6 +28,11 @@ class DynamicFamilyTreeGenerator:
         """Load species configuration from the input script"""
         config_path = '../output/reports/species_config.json'
 
+        # Ensure output directories exist
+        os.makedirs('../output/reports', exist_ok=True)
+        os.makedirs('../output/diagrams', exist_ok=True)
+        os.makedirs('../output/images', exist_ok=True)
+
         if not os.path.exists(config_path):
             raise FileNotFoundError(
                 "Species configuration not found! "

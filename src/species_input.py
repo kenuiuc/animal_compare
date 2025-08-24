@@ -6,6 +6,7 @@ Handles user input for any two animal species and resolves taxonomic information
 import json
 import requests
 import re
+import os
 from typing import Dict, List, Tuple, Optional
 
 class SpeciesResolver:
@@ -64,34 +65,29 @@ class SpeciesResolver:
             # Look for biological species in results
             for item in search_data.get('search', []):
                 if any(keyword in item.get('description', '').lower()
-                      for keyword in ['species', 'animal', 'mammal', 'bird', 'reptile']):
+                      for keyword in ['species', 'animal', 'mammal', 'bird', 'reptile', 'fish', 'insect']):
 
-                    # Get detailed info about this item
                     entity_id = item['id']
-                    entity_url = f"https://www.wikidata.org/wiki/Special:EntityData/{entity_id}.json"
 
-                    entity_response = self.session.get(entity_url, timeout=10)
-                    entity_data = entity_response.json()
+                    # Get full taxonomic hierarchy for this species
+                    taxonomy = self._get_taxonomic_hierarchy(entity_id)
 
-                    entity = entity_data.get('entities', {}).get(entity_id, {})
-                    claims = entity.get('claims', {})
+                    if taxonomy and taxonomy.get('scientific_name'):
+                        result = {
+                            'common_name': animal_name.title(),
+                            'scientific_name': taxonomy['scientific_name'],
+                            'kingdom': taxonomy.get('kingdom', 'Animalia'),
+                            'phylum': taxonomy.get('phylum', 'Unknown'),
+                            'class': taxonomy.get('class', 'Unknown'),
+                            'order': taxonomy.get('order', 'Unknown'),
+                            'family': taxonomy.get('family', 'Unknown'),
+                            'genus': taxonomy.get('genus', 'Unknown'),
+                            'source': 'wikidata',
+                            'wikidata_id': entity_id
+                        }
 
-                    # Extract taxonomic information
-                    result = {
-                        'common_name': animal_name.title(),
-                        'scientific_name': self._extract_scientific_name(entity),
-                        'kingdom': self._extract_taxonomy_level(claims, 'P171', 'Animalia'),  # kingdom
-                        'phylum': self._extract_taxonomy_level(claims, 'P171', 'Chordata'),   # phylum
-                        'class': self._extract_taxonomy_level(claims, 'P171'),                # class
-                        'order': self._extract_taxonomy_level(claims, 'P171'),                # order
-                        'family': self._extract_taxonomy_level(claims, 'P171'),               # family
-                        'genus': self._extract_genus_from_scientific_name(self._extract_scientific_name(entity) or ''),
-                        'source': 'wikidata',
-                        'wikidata_id': entity_id
-                    }
-
-                    if result['scientific_name']:
                         print(f"✅ Found via Wikidata: {result['scientific_name']}")
+                        print(f"   Taxonomy: {result['class']} > {result['order']} > {result['family']} > {result['genus']}")
                         return result
 
         except Exception as e:
@@ -280,18 +276,51 @@ class SpeciesResolver:
     def _extract_scientific_name(self, entity: Dict) -> Optional[str]:
         """Extract scientific name from Wikidata entity"""
         # Look for scientific name in various places
-        labels = entity.get('labels', {})
-        if 'la' in labels:  # Latin label
-            return labels['la']['value']
-
-        # Look in claims for taxon name
         claims = entity.get('claims', {})
+
+        # Method 1: Look for taxon name property (P225)
         if 'P225' in claims:  # taxon name property
             for claim in claims['P225']:
                 if 'mainsnak' in claim and 'datavalue' in claim['mainsnak']:
-                    return claim['mainsnak']['datavalue']['value']
+                    taxon_name = claim['mainsnak']['datavalue']['value']
+                    if isinstance(taxon_name, str) and ' ' in taxon_name:
+                        return taxon_name
 
-        return None
+        # Method 2: Look for Latin label
+        labels = entity.get('labels', {})
+        if 'la' in labels:  # Latin label
+            latin_name = labels['la']['value']
+            if ' ' in latin_name:
+                return latin_name
+
+        # Method 3: Construct from genus + species
+        # Get English label (often the species epithet)
+        english_label = None
+        if 'en' in labels:
+            english_label = labels['en']['value'].lower()
+
+        # Get parent taxon (genus)
+        if 'P171' in claims:  # parent taxon
+            parent_claim = claims['P171'][0]
+            if 'datavalue' in parent_claim['mainsnak']:
+                parent_id = parent_claim['mainsnak']['datavalue']['value']['id']
+                parent_data = self._get_wikidata_entity_simple(parent_id)
+                if parent_data and 'labels' in parent_data and 'en' in parent_data['labels']:
+                    genus_name = parent_data['labels']['en']['value']
+                    if english_label and english_label != genus_name.lower():
+                        # Construct scientific name
+                        if english_label.startswith(genus_name.lower()):
+                            # If species label already contains genus, use as-is
+                            return english_label.title()
+                        else:
+                            # Combine genus + species
+                            return f"{genus_name} {english_label}"
+
+        # Fallback: return English label if it looks like a species name
+        if english_label and len(english_label.split()) >= 2:
+            return english_label.title()
+
+        return english_label or 'Unknown'
 
     def _extract_scientific_name_from_text(self, text: str) -> Optional[str]:
         """Extract scientific name from Wikipedia text"""
@@ -315,9 +344,198 @@ class SpeciesResolver:
 
     def _extract_taxonomy_level(self, claims: Dict, property_id: str, target: Optional[str] = None) -> str:
         """Extract taxonomy level from Wikidata claims"""
-        # This is a simplified implementation
-        # In practice, would need to traverse the taxonomic hierarchy
+        # This method is deprecated - replaced by _get_taxonomic_hierarchy
         return 'Unknown'
+
+    def _get_taxonomic_hierarchy(self, entity_id: str) -> Optional[Dict]:
+        """Get complete taxonomic hierarchy from Wikidata"""
+        try:
+            taxonomy_info = {}
+            hierarchy = []
+
+            # Get the full taxonomic hierarchy by following parent taxa
+            current_id = entity_id
+            max_depth = 30  # Increased further to reach class and phylum
+
+            for i in range(max_depth):
+                # Get entity data
+                entity_url = f"https://www.wikidata.org/wiki/Special:EntityData/{current_id}.json"
+                response = self.session.get(entity_url, timeout=10)
+                response.raise_for_status()
+                data = response.json()
+
+                if 'entities' not in data or current_id not in data['entities']:
+                    break
+
+                entity = data['entities'][current_id]
+
+                # Get English label
+                label = 'Unknown'
+                if 'labels' in entity and 'en' in entity['labels']:
+                    label = entity['labels']['en']['value']
+
+                # Get taxonomic rank
+                rank = 'Unknown'
+                claims = entity.get('claims', {})
+                if 'P105' in claims:  # taxonomic rank property
+                    rank_claim = claims['P105'][0]
+                    if 'datavalue' in rank_claim['mainsnak']:
+                        rank_id = rank_claim['mainsnak']['datavalue']['value']['id']
+                        rank_data = self._get_wikidata_entity_simple(rank_id)
+                        if rank_data and 'labels' in rank_data and 'en' in rank_data['labels']:
+                            rank = rank_data['labels']['en']['value']
+
+                # Store this level
+                hierarchy.append({
+                    'id': current_id,
+                    'label': label,
+                    'rank': rank.lower()
+                })
+
+                # For the first entity (the species itself), get scientific name
+                if i == 0:
+                    scientific_name = self._extract_scientific_name(entity)
+                    if scientific_name:
+                        taxonomy_info['scientific_name'] = scientific_name
+                    else:
+                        # Fallback: construct from genus + species if available
+                        genus_part = None
+                        species_part = None
+
+                        # Look ahead in hierarchy for genus
+                        if 'P171' in claims:  # parent taxon
+                            parent_claim = claims['P171'][0]
+                            if 'datavalue' in parent_claim['mainsnak']:
+                                parent_id = parent_claim['mainsnak']['datavalue']['value']['id']
+                                parent_data = self._get_wikidata_entity_simple(parent_id)
+                                if parent_data and 'labels' in parent_data and 'en' in parent_data['labels']:
+                                    genus_part = parent_data['labels']['en']['value']
+
+                        if genus_part and label != genus_part:
+                            taxonomy_info['scientific_name'] = f"{genus_part} {label.lower()}"
+                        else:
+                            taxonomy_info['scientific_name'] = label
+
+                # Get parent taxon for next iteration
+                if 'P171' in claims:  # parent taxon property
+                    parent_claim = claims['P171'][0]
+                    if 'datavalue' in parent_claim['mainsnak']:
+                        current_id = parent_claim['mainsnak']['datavalue']['value']['id']
+                    else:
+                        break
+                else:
+                    break
+
+            # Map hierarchy to standard taxonomic levels
+            # Process in priority order - look for standard ranks first
+
+            # First pass: Look for exact standard ranks and normalize common names
+            for item in hierarchy:
+                rank = item['rank'].lower()
+                label = item['label']
+
+                if rank == 'genus' and 'genus' not in taxonomy_info:
+                    taxonomy_info['genus'] = label
+                elif rank == 'family' and 'family' not in taxonomy_info:
+                    taxonomy_info['family'] = label
+                elif rank == 'order' and 'order' not in taxonomy_info:
+                    taxonomy_info['order'] = label
+                elif rank == 'class' and 'class' not in taxonomy_info:
+                    # Normalize class names
+                    if label.lower() in ['mammal', 'mammalia']:
+                        taxonomy_info['class'] = 'Mammalia'
+                    elif label.lower() in ['bird', 'aves']:
+                        taxonomy_info['class'] = 'Aves'
+                    elif label.lower() in ['reptile', 'reptilia']:
+                        taxonomy_info['class'] = 'Reptilia'
+                    elif label.lower() in ['fish', 'actinopterygii']:
+                        taxonomy_info['class'] = 'Actinopterygii'
+                    else:
+                        taxonomy_info['class'] = label
+                elif rank == 'phylum' and 'phylum' not in taxonomy_info:
+                    # Normalize phylum names
+                    if label.lower() == 'chordata':
+                        taxonomy_info['phylum'] = 'Chordata'
+                    elif label.lower() == 'arthropoda':
+                        taxonomy_info['phylum'] = 'Arthropoda'
+                    else:
+                        taxonomy_info['phylum'] = label
+                elif rank == 'kingdom' and 'kingdom' not in taxonomy_info:
+                    taxonomy_info['kingdom'] = label
+
+            # Second pass: Look for known taxonomic names
+            for item in hierarchy:
+                rank = item['rank'].lower()
+                label = item['label']
+
+                # Class level - look for known class names
+                if 'class' not in taxonomy_info:
+                    if label.lower() in ['mammalia', 'mammal']:
+                        taxonomy_info['class'] = 'Mammalia'
+                    elif label.lower() in ['aves', 'bird']:
+                        taxonomy_info['class'] = 'Aves'
+                    elif label.lower() in ['reptilia', 'reptile']:
+                        taxonomy_info['class'] = 'Reptilia'
+                    elif label.lower() in ['actinopterygii', 'fish']:
+                        taxonomy_info['class'] = 'Actinopterygii'
+
+                # Phylum level - look for known phylum names
+                if 'phylum' not in taxonomy_info:
+                    if label.lower() in ['chordata']:
+                        taxonomy_info['phylum'] = 'Chordata'
+                    elif label.lower() in ['arthropoda']:
+                        taxonomy_info['phylum'] = 'Arthropoda'
+
+            # Third pass: Use sub-ranks if main ranks not found
+            for item in hierarchy:
+                rank = item['rank'].lower()
+                label = item['label']
+
+                if rank in ['subfamily', 'superfamily'] and 'family' not in taxonomy_info:
+                    taxonomy_info['family'] = label
+                elif rank in ['suborder', 'infraorder'] and 'order' not in taxonomy_info:
+                    taxonomy_info['order'] = label
+                elif rank in ['subclass', 'infraclass'] and 'class' not in taxonomy_info:
+                    taxonomy_info['class'] = label
+                elif rank in ['subphylum'] and 'phylum' not in taxonomy_info:
+                    taxonomy_info['phylum'] = label
+                elif rank in ['subkingdom'] and 'kingdom' not in taxonomy_info:
+                    taxonomy_info['kingdom'] = label
+
+            # Set defaults for missing levels with intelligent fallbacks
+            if 'kingdom' not in taxonomy_info:
+                taxonomy_info['kingdom'] = 'Animalia'
+
+            # Add intelligent fallback logic for vertebrates
+            if 'phylum' not in taxonomy_info:
+                # For vertebrates (mammals, birds, fish, reptiles), default to Chordata
+                vertebrate_indicators = ['Mammalia', 'Carnivora', 'Felidae', 'Panthera', 'mammal',
+                                       'Aves', 'bird', 'Reptilia', 'reptile', 'Actinopterygii', 'fish']
+                if any(indicator in str(taxonomy_info.values()).lower() for indicator in [i.lower() for i in vertebrate_indicators]):
+                    taxonomy_info['phylum'] = 'Chordata'
+
+            if 'class' not in taxonomy_info:
+                # For cats/carnivores, default to Mammalia
+                mammal_indicators = ['Carnivora', 'Felidae', 'Panthera', 'carnivora', 'felidae']
+                if any(indicator in str(taxonomy_info.values()).lower() for indicator in [i.lower() for i in mammal_indicators]):
+                    taxonomy_info['class'] = 'Mammalia'
+
+            return taxonomy_info if taxonomy_info.get('scientific_name') else None
+
+        except Exception as e:
+            print(f"⚠️ Failed to get taxonomic hierarchy for {entity_id}: {e}")
+            return None
+
+    def _get_wikidata_entity_simple(self, entity_id: str) -> Optional[Dict]:
+        """Get basic entity data from Wikidata"""
+        try:
+            url = f"https://www.wikidata.org/wiki/Special:EntityData/{entity_id}.json"
+            response = self.session.get(url, timeout=5)
+            response.raise_for_status()
+            data = response.json()
+            return data.get('entities', {}).get(entity_id)
+        except:
+            return None
 
     def _guess_phylum_from_text(self, text: str) -> str:
         """Guess phylum from text content"""
@@ -414,6 +632,11 @@ def main():
         'species2': species2,
         'comparison_name': f"{species1['common_name']} vs {species2['common_name']}"
     }
+
+    # Ensure output directories exist
+    os.makedirs('../output/reports', exist_ok=True)
+    os.makedirs('../output/diagrams', exist_ok=True)
+    os.makedirs('../output/images', exist_ok=True)
 
     with open('../output/reports/species_config.json', 'w') as f:
         json.dump(config, f, indent=2)
