@@ -1,0 +1,33 @@
+name: canid-species-project
+channels:
+  - conda-forge
+  - pytorch
+dependencies:
+  # Core Python
+  - python=3.12
+
+  # Deep Learning / Computer Vision
+  - pytorch
+  - torchvision
+  - transformers
+
+  # Scientific Computing
+  - numpy
+  - pandas
+  - matplotlib
+  - seaborn
+  - networkx
+
+  # Image Processing
+  - pillow
+
+  # Web & Utilities
+  - requests
+  - tqdm
+
+  # Development Tools
+  - pip
+
+  # Optional: Jupyter for interactive development
+  - jupyter
+  - ipykernel

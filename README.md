@@ -2,11 +2,52 @@
 
 This project creates comprehensive diagrams explaining the taxonomic relationships between foxes, coyotes, and wolves, complete with computer vision verification of species accuracy.
 
+## 🚀 Quick Start
+
+### Prerequisites
+- [Mamba/Miniforge](https://github.com/conda-forge/miniforge) (recommended) or Conda
+
+### Setup
+```bash
+# 1. Clone the repository
+git clone <repository-url>
+cd agent_demo
+
+# 2. Create the mamba environment
+mamba env create -f environment.yml
+
+# 3. Activate the environment
+mamba activate canid-species-project
+
+# 4. Run the complete pipeline
+./run.sh reproduce
+```
+
+### Usage
+```bash
+# Complete workflow
+./run.sh reproduce
+
+# Clean and regenerate everything
+./run.sh clean && ./run.sh reproduce
+
+# Individual components
+./run.sh diagrams    # Generate diagrams only
+./run.sh images      # Download images only
+./run.sh verify      # Run CV verification only
+./run.sh guide       # Generate guide only
+./run.sh status      # Check project status
+
+# Get help
+./run.sh help
+```
+
 ## 🎯 Project Overview
 
 - **Main Deliverable**: `canid_species_guide.md` - Complete guide with embedded diagrams and verified images
 - **Verification Method**: Computer vision models verify all species images with 96%+ confidence
 - **Image Source**: Wikipedia Commons via API with scientific name validation
+- **Dependencies**: Managed with mamba for reproducible scientific computing environment
 
 ## 📊 Generated Outputs
 

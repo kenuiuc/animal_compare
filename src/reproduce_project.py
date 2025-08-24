@@ -15,7 +15,8 @@ def run_command(command, description):
     print(f"Running: {command}")
 
     try:
-        result = subprocess.run(command, shell=True, capture_output=True, text=True, cwd='/home/ken/personal_repo/agent_demo/src')
+        # Run command in current directory (should be src/)
+        result = subprocess.run(command, shell=True, capture_output=True, text=True)
 
         if result.stdout:
             print("📤 Output:")
@@ -89,19 +90,19 @@ def main():
 
     steps = [
         {
-            'command': '/home/ken/personal_repo/agent_demo/.venv/bin/python canid_family_tree.py',
+            'command': 'python canid_family_tree.py',
             'description': 'Generate taxonomic family tree and comparison diagrams'
         },
         {
-            'command': '/home/ken/personal_repo/agent_demo/.venv/bin/python wikipedia_api_download.py',
+            'command': 'python wikipedia_api_download.py',
             'description': 'Download verified Wikipedia Commons images'
         },
         {
-            'command': '/home/ken/personal_repo/agent_demo/.venv/bin/python cv_image_verification.py',
+            'command': 'python cv_image_verification.py',
             'description': 'Run computer vision verification of downloaded images'
         },
         {
-            'command': '/home/ken/personal_repo/agent_demo/.venv/bin/python generate_guide.py',
+            'command': 'python generate_guide.py',
             'description': 'Generate final markdown guide with dynamic image paths'
         }
     ]
