@@ -31,3 +31,8 @@ dependencies:
   # Optional: Jupyter for interactive development
   - jupyter
   - ipykernel
+
+  # Python packages via pip
+  - pip:
+    - markdown
+    - weasyprint
