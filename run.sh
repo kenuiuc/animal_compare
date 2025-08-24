@@ -26,6 +26,10 @@ case "$1" in
         echo "🔬 Running CV verification only..."
         cd src && /home/ken/personal_repo/agent_demo/.venv/bin/python cv_image_verification.py
         ;;
+    "guide")
+        echo "📄 Generating markdown guide only..."
+        cd src && /home/ken/personal_repo/agent_demo/.venv/bin/python generate_guide.py
+        ;;
     "help" | "-h" | "--help")
         echo ""
         echo "Available commands:"
@@ -34,6 +38,7 @@ case "$1" in
         echo "  diagrams          - Generate diagrams only"
         echo "  images            - Download images only"
         echo "  verify            - Run CV verification only"
+        echo "  guide             - Generate markdown guide only"
         echo "  help              - Show this help"
         echo ""
         echo "Examples:"
@@ -41,6 +46,7 @@ case "$1" in
         echo "  ./run.sh reproduce       # Same as above"
         echo "  ./run.sh status          # Check status"
         echo "  ./run.sh diagrams        # Generate diagrams only"
+        echo "  ./run.sh guide           # Generate guide only"
         ;;
     *)
         echo "❌ Unknown command: $1"

@@ -77,7 +77,7 @@ def main():
     print("1. Generate the taxonomic family tree diagrams")
     print("2. Download verified Wikipedia images")
     print("3. Run computer vision verification")
-    print("4. Create the final species guide")
+    print("4. Generate the final species guide with dynamic image paths")
 
     # Change to project directory
     os.chdir('/home/ken/personal_repo/agent_demo/src')
@@ -99,6 +99,10 @@ def main():
         {
             'command': '/home/ken/personal_repo/agent_demo/.venv/bin/python cv_image_verification.py',
             'description': 'Run computer vision verification of downloaded images'
+        },
+        {
+            'command': '/home/ken/personal_repo/agent_demo/.venv/bin/python generate_guide.py',
+            'description': 'Generate final markdown guide with dynamic image paths'
         }
     ]
 

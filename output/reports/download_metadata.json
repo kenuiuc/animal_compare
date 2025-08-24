@@ -1,0 +1,14 @@
+[
+  {
+    "species": "Coyote",
+    "filename": "../output/images/coyote.jpg",
+    "source_title": "File:Canis latrans (Yosemite, 2009).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Canis_latrans_%28Yosemite%2C_2009%29.jpg/960px-Canis_latrans_%28Yosemite%2C_2009%29.jpg"
+  },
+  {
+    "species": "Red Fox",
+    "filename": "../output/images/red_fox.jpg",
+    "source_title": "File:Portrait of a red fox in Rautas fj\u00e4llurskog.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Portrait_of_a_red_fox_in_Rautas_fj%C3%A4llurskog.jpg/960px-Portrait_of_a_red_fox_in_Rautas_fj%C3%A4llurskog.jpg"
+  }
+]
