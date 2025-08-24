@@ -150,7 +150,7 @@ The `run_dynamic.sh` script provides easy access to all functionality:
 
 ### **Different Families (Moderate Distance):**
 ```bash
-# Input: red panda, raccoon  
+# Input: red panda, raccoon
 # Result: Different families, same order - convergent evolution analysis
 ```
 
@@ -176,7 +176,7 @@ animals = ["wolf", "fox", "coyote"]  # ❌ Fixed to 3 canids only
 ### **After (Dynamic):**
 ```python
 animal1 = input("Enter first animal: ")  # ✅ Any animal
-animal2 = input("Enter second animal: ") # ✅ Any animal  
+animal2 = input("Enter second animal: ") # ✅ Any animal
 ```
 
 ### **Key Benefits:**
@@ -200,7 +200,7 @@ Check complete project status anytime:
 🔍 DYNAMIC ANIMAL PROJECT STATUS CHECK
 =====================================
 
-📁 Source files: ✅ 6/6 present  
+📁 Source files: ✅ 6/6 present
 � Species config: ✅ Tiger vs Lion configured
 �🖼️ Generated content: ✅ 7/7 present
 📄 Verification results: ✅ Present (ResNet-50: 100% tiger, 85% lion)
@@ -211,7 +211,7 @@ Check complete project status anytime:
 ## 🧬 Scientific Accuracy Features
 
 ### **Real Wikipedia API Integration:**
-- **Wikidata taxonomic resolution**: Traverses P171 (parent taxon) relationships  
+- **Wikidata taxonomic resolution**: Traverses P171 (parent taxon) relationships
 - **Scientific name extraction**: P225 properties with fallback strategies
 - **30-level hierarchy search**: Comprehensive taxonomic classification
 - **Multi-strategy mapping**: Handles edge cases and missing data
@@ -238,17 +238,17 @@ Check complete project status anytime:
 
 ```
 agent_demo/
-├── 📄 README.md                          # This comprehensive documentation  
+├── 📄 README.md                          # This comprehensive documentation
 ├── 📄 environment.yml                    # Mamba environment specification
 ├── 📄 run_dynamic.sh                     # 🚀 Dynamic pipeline launcher
 ├── 📄 .gitignore                        # Excludes generated content
 │
 ├── 📂 src/                               # Source code (tracked in git)
-│   ├── species_input.py                 # Step 1: Dynamic species input & resolution  
+│   ├── species_input.py                 # Step 1: Dynamic species input & resolution
 │   ├── dynamic_family_tree.py           # Step 2: Dynamic family tree generation
 │   ├── dynamic_image_download.py        # Step 3: Wikipedia Commons integration
 │   ├── dynamic_cv_verification.py       # Step 4: Real computer vision verification
-│   ├── dynamic_guide_generator.py       # Step 5: Dynamic guide generation  
+│   ├── dynamic_guide_generator.py       # Step 5: Dynamic guide generation
 │   └── dynamic_reproduce_project.py     # Complete pipeline orchestration
 │
 ├── 📄 dynamic_species_guide.pdf         # 🎯 MAIN DELIVERABLE (generated)
@@ -256,7 +256,7 @@ agent_demo/
 └── 📂 output/                            # Generated content (git-ignored)
     ├── 📂 config/
     │   └── species_config.json           # 🔑 Dynamic species configuration
-    ├── 📂 diagrams/  
+    ├── 📂 diagrams/
     │   ├── family_tree.png               # Dynamic taxonomic visualization
     │   └── species_comparison.png        # Dynamic comparison chart
     ├── 📂 images/
@@ -277,7 +277,7 @@ agent_demo/
 
 ### **Environment Details:**
 ```yaml
-name: canid-species-project  
+name: canid-species-project
 dependencies:
   - python=3.12
   - pytorch, torchvision    # Real computer vision models
@@ -312,7 +312,7 @@ mamba env remove -n canid-species-project
 ### **Dynamic Species Resolution:**
 ```bash
 # Handles any animal name input with intelligent taxonomic resolution
-tiger → Panthera tigris (Family: Felidae, Order: Carnivora)  
+tiger → Panthera tigris (Family: Felidae, Order: Carnivora)
 red panda → Ailurus fulgens (Family: Ailuridae, Order: Carnivora)
 ostrich → Struthio camelus (Family: Struthionidae, Order: Struthioniformes)
 ```
@@ -325,7 +325,7 @@ ostrich → Struthio camelus (Family: Struthionidae, Order: Struthioniformes)
 
 ### **Clean/Reproduce Workflow:**
 ```bash
-./run_dynamic.sh clean        # Interactive cleanup with confirmation  
+./run_dynamic.sh clean        # Interactive cleanup with confirmation
 ./run_dynamic.sh reproduce    # Fresh generation with new animal inputs
 ```
 
@@ -356,7 +356,7 @@ ostrich → Struthio camelus (Family: Struthionidae, Order: Struthioniformes)
 
 1. **Universal Flexibility**: Works with any 2 animals - from insects to whales
 2. **Real Scientific Data**: Fetches authentic taxonomic information from Wikipedia/Wikidata APIs
-3. **Authentic AI Results**: Uses real PyTorch models with genuine performance characteristics  
+3. **Authentic AI Results**: Uses real PyTorch models with genuine performance characteristics
 4. **Cross-Class Support**: Handles comparisons between any taxonomic groups
 5. **Professional Output**: Generates publication-quality PDFs with embedded scientific imagery
 6. **Reproducible Science**: Mamba environment ensures consistent dependency management

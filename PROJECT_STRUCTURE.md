@@ -38,7 +38,7 @@ All files created dynamically by the source code:
 ## 🚀 **Dynamic Workflow**
 
 1. **User Input** → Species resolution via Wikipedia APIs → **Configuration files**
-2. **Dynamic Source Code** generates content → **Output directories** 
+2. **Dynamic Source Code** generates content → **Output directories**
 3. **PDF guide** with embedded images and real taxonomic/CV data
 4. **Status checker** verifies dynamic pipeline completeness
 
@@ -57,7 +57,7 @@ All files created dynamically by the source code:
 agent_demo/
 ├── 📄 README.md                          # Main project documentation
 ├── 📄 dynamic_species_guide.pdf         # 🎯 MAIN DELIVERABLE - Dynamic species comparison
-├── 📄 PROJECT_STRUCTURE.md              # This documentation file  
+├── 📄 PROJECT_STRUCTURE.md              # This documentation file
 ├── 📄 run_dynamic.sh                    # 🚀 LAUNCHER SCRIPT - Dynamic pipeline access
 ├── 📄 environment.yml                   # Mamba environment specification
 │
@@ -66,20 +66,20 @@ agent_demo/
 │   ├── dynamic_family_tree.py           #   Dynamic family tree generator (any animals)
 │   ├── dynamic_image_download.py        #   Wikipedia Commons API integration
 │   ├── dynamic_cv_verification.py       #   Real PyTorch model verification
-│   ├── dynamic_guide_generator.py       #   Dynamic guide generation  
+│   ├── dynamic_guide_generator.py       #   Dynamic guide generation
 │   └── dynamic_reproduce_project.py     #   Complete dynamic workflow orchestration
 │
 ├── 📂 output/                            # 📊 GENERATED CONTENT (Dynamic)
 │   ├── 📂 config/                       #   Dynamic species configuration
 │   │   └── species_config.json          #     User-specified animals with taxonomic data
 │   │
-│   ├── 📂 diagrams/                     #   Generated scientific diagrams  
+│   ├── 📂 diagrams/                     #   Generated scientific diagrams
 │   │   ├── family_tree.png              #     Dynamic taxonomic family tree
 │   │   └── species_comparison.png       #     Dynamic species comparison chart
 │   │
 │   ├── 📂 images/                       #   Downloaded & verified images
 │   │   ├── animal1.jpg                  #     First species (dynamic name)
-│   │   └── animal2.jpg                  #     Second species (dynamic name)  
+│   │   └── animal2.jpg                  #     Second species (dynamic name)
 │   │
 │   └── 📂 reports/                      #   Verification & analysis reports
 │       ├── cv_verification_results.json #     Real AI model results
