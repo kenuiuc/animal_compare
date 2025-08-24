@@ -125,14 +125,14 @@ def main():
     # Check final outputs
     expected_files = [
         '../output/diagrams/canid_family_tree.png',
-        '../output/diagrams/canid_comparison.png', 
+        '../output/diagrams/canid_comparison.png',
         '../output/images/gray_wolf.jpg',
         '../output/images/coyote.jpg',
         '../output/images/red_fox.jpg',
         '../output/reports/cv_verification_results.json',
         '../canid_species_guide.md'
     ]
-    
+
     print(f"\n📁 Checking output files:")
     files_present = 0
     for filename in expected_files:

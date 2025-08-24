@@ -24,7 +24,7 @@ def search_wikipedia_images(species_name, search_terms):
         ]
 
         all_results = []
-        
+
         for strategy in search_strategies:
             params = {
                 'action': 'query',
@@ -43,7 +43,7 @@ def search_wikipedia_images(species_name, search_terms):
                 results = data['query']['search']
                 print(f"🔍 Strategy '{strategy}': Found {len(results)} potential images")
                 all_results.extend(results)
-                
+
                 # If we have enough results, break
                 if len(all_results) >= 5:
                     break

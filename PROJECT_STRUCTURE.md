@@ -54,7 +54,7 @@ All executable scripts and automation tools:
   - `reproduce` or `run` - Complete workflow (default)
   - `status` or `check` - Project status check
   - `diagrams` - Generate diagrams only
-  - `images` - Download images only  
+  - `images` - Download images only
   - `verify` - Run CV verification only
 All files created by the source code:
 

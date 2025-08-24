@@ -9,20 +9,20 @@ def load_download_metadata():
     """Load the download metadata from the pipeline"""
     metadata_file = '../output/reports/download_metadata.json'
     metadata = []
-    
+
     if os.path.exists(metadata_file):
         with open(metadata_file, 'r') as f:
             metadata = json.load(f)
-    
+
     # Add any missing images that exist but aren't in metadata
     expected_images = {
         'Gray Wolf': '../output/images/gray_wolf.jpg',
         'Coyote': '../output/images/coyote.jpg',
         'Red Fox': '../output/images/red_fox.jpg'
     }
-    
+
     existing_species = {item['species'] for item in metadata}
-    
+
     for species, filepath in expected_images.items():
         if species not in existing_species and os.path.exists(filepath):
             metadata.append({
@@ -32,7 +32,7 @@ def load_download_metadata():
                 'url': 'N/A'
             })
             print(f"📋 Added existing {species} image to metadata")
-    
+
     return metadata
 
 def load_cv_verification_results():
@@ -48,10 +48,10 @@ def get_image_path_for_species(species_name, metadata):
     # Map species names to search for in metadata
     species_map = {
         'Gray Wolf': 'Gray Wolf',
-        'Coyote': 'Coyote', 
+        'Coyote': 'Coyote',
         'Red Fox': 'Red Fox'
     }
-    
+
     for item in metadata:
         if species_map.get(species_name, species_name) in item['species']:
             # Convert absolute path to relative path from project root
@@ -64,47 +64,47 @@ def get_image_path_for_species(species_name, metadata):
                 # Extract just the filename and construct path
                 basename = os.path.basename(filename)
                 return f'output/images/{basename}'
-    
+
     # Check if image file exists even if not in metadata
     species_files = {
         'Gray Wolf': 'output/images/gray_wolf.jpg',
         'Coyote': 'output/images/coyote.jpg',
         'Red Fox': 'output/images/red_fox.jpg'
     }
-    
+
     expected_path = species_files.get(species_name, 'output/images/unknown.jpg')
-    
+
     # Check if file exists at expected location
     if os.path.exists(expected_path):
         return expected_path
-    
+
     # Check if file exists with different path format
     alt_path = f'../{expected_path}'
     if os.path.exists(alt_path):
         return expected_path
-        
+
     return expected_path  # Return expected path even if missing
 
 def generate_markdown_guide():
     """Generate the complete markdown guide with dynamic image paths"""
-    
+
     # Load pipeline results
     download_metadata = load_download_metadata()
     cv_results = load_cv_verification_results()
-    
+
     print("📄 Generating dynamic markdown guide...")
     print(f"📊 Found metadata for {len(download_metadata)} downloaded images")
     print(f"🔍 Found CV results for {len(cv_results)} images")
-    
+
     # Get dynamic image paths
     wolf_image = get_image_path_for_species('Gray Wolf', download_metadata)
     coyote_image = get_image_path_for_species('Coyote', download_metadata)
     fox_image = get_image_path_for_species('Red Fox', download_metadata)
-    
+
     print(f"🐺 Wolf image: {wolf_image}")
     print(f"🐕 Coyote image: {coyote_image}")
     print(f"🦊 Fox image: {fox_image}")
-    
+
     # Generate markdown content
     markdown_content = f"""# Canid Species Guide: Foxes, Coyotes, and Wolves
 
@@ -254,9 +254,9 @@ Our images have been verified using advanced computer vision models:
         for image_name, results in cv_results.items():
             if 'resnet_predictions' in results and 'vit_predictions' in results:
                 resnet_confidence = results['resnet_predictions'][0]['confidence']
-                vit_confidence = results['vit_predictions'][0]['confidence'] 
+                vit_confidence = results['vit_predictions'][0]['confidence']
                 avg_confidence = (resnet_confidence + vit_confidence) / 2
-                
+
                 markdown_content += f"""**{image_name}:**
 - ResNet-50 Confidence: {resnet_confidence:.1f}%
 - Vision Transformer Confidence: {vit_confidence:.1f}%
@@ -278,7 +278,7 @@ Our images have been verified using advanced computer vision models:
 
 **Project Structure:**
 - `src/` - Source code for diagram generation, image downloading, and verification
-- `output/diagrams/` - Generated family trees and comparison charts  
+- `output/diagrams/` - Generated family trees and comparison charts
 - `output/images/` - Downloaded and verified species images
 - `output/reports/` - CV verification results and metadata
 """
@@ -289,15 +289,15 @@ def main():
     """Generate the markdown guide with dynamic image paths"""
     try:
         markdown_content = generate_markdown_guide()
-        
+
         # Write to the main guide file
         output_file = '../canid_species_guide.md'
         with open(output_file, 'w') as f:
             f.write(markdown_content)
-        
+
         print(f"✅ Generated dynamic markdown guide: {output_file}")
         print("🔗 Image paths are now dynamically sourced from pipeline results!")
-        
+
     except Exception as e:
         print(f"❌ Error generating markdown guide: {e}")
         import traceback
