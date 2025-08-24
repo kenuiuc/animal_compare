@@ -10,6 +10,12 @@ A comprehensive scientific pipeline that generates taxonomic visualizations, dow
 - Computer vision verification results
 - Scientific accuracy validation
 
+**`canid_species_guide.pdf`** - Professional PDF version with:
+- Embedded high-quality images (no external dependencies)
+- Print-ready formatting with proper typography
+- Complete taxonomic and verification data
+- Generated via WeasyPrint for scientific publishing standards
+
 ## 🚀 Quick Start
 
 ### Prerequisites
@@ -101,6 +107,7 @@ python src/generate_guide.py
 
 **Final Output:**
 - `canid_species_guide.md` ← **Main deliverable with dynamic paths**
+- `canid_species_guide.pdf` ← **Professional PDF output with embedded images**
 
 ## 🎮 Launcher Script Commands
 
@@ -117,6 +124,9 @@ The `run.sh` script provides easy access to all functionality:
 ./run.sh images             # Step 2: Download images only
 ./run.sh verify             # Step 3: CV verification only
 ./run.sh guide              # Step 4: Generate guide only
+
+# PDF Generation
+./run.sh pdf                # Generate professional PDF from markdown guide
 
 # Information
 ./run.sh help               # Show all available commands
@@ -157,6 +167,7 @@ Check complete project status anytime:
 🖼️ Generated content: ✅ 5/5 present
 📄 Verification results: ✅ Present
 🎯 Project completeness: ✅ 10/10 files complete
+📄 PDF Output: ✅ 1.28MB professional document with embedded images
 ```
 
 ## 🧬 Scientific Accuracy Features
@@ -196,6 +207,7 @@ agent_demo/
 │   └── reproduce_project.py             # Complete pipeline orchestration
 │
 ├── 📄 canid_species_guide.md            # 🎯 MAIN DELIVERABLE (generated)
+├── 📄 canid_species_guide.pdf           # 📄 Professional PDF output (generated)
 │
 └── 📂 output/                            # Generated content (git-ignored)
     ├── 📂 diagrams/
@@ -230,6 +242,9 @@ dependencies:
   - requests              # Wikipedia API access
   - pillow                # Image processing
   - pandas                # Data handling
+  - pip                   # For WeasyPrint PDF generation
+  - pip:
+    - weasyprint          # Professional PDF generation
 ```
 
 ### **Environment Commands:**
@@ -254,6 +269,16 @@ mamba env remove -n canid-species-project
 ./run.sh clean              # Interactive cleanup with confirmation
 ./run.sh reproduce          # Fresh generation from scratch
 ```
+
+### **PDF Generation:**
+```bash
+./run.sh pdf                # Generate professional PDF with embedded images
+```
+**Features:**
+- Embedded images (no external file dependencies)
+- Professional typography and layout
+- Print-ready formatting
+- Generated via WeasyPrint for scientific publishing
 
 ### **Individual Component Testing:**
 ```bash
