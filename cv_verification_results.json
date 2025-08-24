@@ -1,0 +1,293 @@
+{
+  "gray_wolf.jpg": {
+    "image_path": "gray_wolf.jpg",
+    "expected_species": "wolf",
+    "verified": true,
+    "confidence": 0.96595698595047,
+    "predictions": {
+      "wildlife": [
+        {
+          "label": "timber wolf, grey wolf, gray wolf, Canis lupus",
+          "score": 0.96595698595047
+        },
+        {
+          "label": "coyote, prairie wolf, brush wolf, Canis latrans",
+          "score": 0.011008547618985176
+        },
+        {
+          "label": "red wolf, maned wolf, Canis rufus, Canis niger",
+          "score": 0.01028462778776884
+        },
+        {
+          "label": "white wolf, Arctic wolf, Canis lupus tundrarum",
+          "score": 0.005102699622511864
+        },
+        {
+          "label": "dingo, warrigal, warragal, Canis dingo",
+          "score": 0.001580564072355628
+        },
+        {
+          "label": "grey fox, gray fox, Urocyon cinereoargenteus",
+          "score": 0.0005222222534939647
+        },
+        {
+          "label": "dhole, Cuon alpinus",
+          "score": 0.00024826033040881157
+        },
+        {
+          "label": "African crocodile, Nile crocodile, Crocodylus niloticus",
+          "score": 0.00010737138654803857
+        },
+        {
+          "label": "African hunting dog, hyena dog, Cape hunting dog, Lycaon pictus",
+          "score": 7.947487029014155e-05
+        },
+        {
+          "label": "jeep, landrover",
+          "score": 6.87945939716883e-05
+        }
+      ],
+      "animals": [
+        {
+          "label": "timber wolf, grey wolf, gray wolf, Canis lupus",
+          "score": 0.8003966212272644
+        },
+        {
+          "label": "coyote, prairie wolf, brush wolf, Canis latrans",
+          "score": 0.08569564670324326
+        },
+        {
+          "label": "red wolf, maned wolf, Canis rufus, Canis niger",
+          "score": 0.04361799731850624
+        },
+        {
+          "label": "white wolf, Arctic wolf, Canis lupus tundrarum",
+          "score": 0.03804207965731621
+        },
+        {
+          "label": "dingo, warrigal, warragal, Canis dingo",
+          "score": 0.013919921591877937
+        },
+        {
+          "label": "dhole, Cuon alpinus",
+          "score": 0.011811384931206703
+        },
+        {
+          "label": "grey fox, gray fox, Urocyon cinereoargenteus",
+          "score": 0.0016903560608625412
+        },
+        {
+          "label": "African hunting dog, hyena dog, Cape hunting dog, Lycaon pictus",
+          "score": 0.0003161428321618587
+        },
+        {
+          "label": "Eskimo dog, husky",
+          "score": 0.0002751649299170822
+        },
+        {
+          "label": "lion, king of beasts, Panthera leo",
+          "score": 0.00021761577227152884
+        }
+      ]
+    },
+    "reasoning": [
+      "wildlife model found relevant predictions",
+      "animals model found relevant predictions",
+      "Confidence 0.966 above threshold 0.1"
+    ]
+  },
+  "coyote.jpg": {
+    "image_path": "coyote.jpg",
+    "expected_species": "coyote",
+    "verified": true,
+    "confidence": 0.9996225833892822,
+    "predictions": {
+      "wildlife": [
+        {
+          "label": "coyote, prairie wolf, brush wolf, Canis latrans",
+          "score": 0.9996225833892822
+        },
+        {
+          "label": "red wolf, maned wolf, Canis rufus, Canis niger",
+          "score": 3.977061714977026e-05
+        },
+        {
+          "label": "dingo, warrigal, warragal, Canis dingo",
+          "score": 8.834067557472736e-06
+        },
+        {
+          "label": "timber wolf, grey wolf, gray wolf, Canis lupus",
+          "score": 8.125792192004155e-06
+        },
+        {
+          "label": "white wolf, Arctic wolf, Canis lupus tundrarum",
+          "score": 6.849752026028e-06
+        },
+        {
+          "label": "harvestman, daddy longlegs, Phalangium opilio",
+          "score": 4.387053195387125e-06
+        },
+        {
+          "label": "dhole, Cuon alpinus",
+          "score": 4.145437742408831e-06
+        },
+        {
+          "label": "African crocodile, Nile crocodile, Crocodylus niloticus",
+          "score": 3.617012453105417e-06
+        },
+        {
+          "label": "Eskimo dog, husky",
+          "score": 3.4616386983543634e-06
+        },
+        {
+          "label": "puck, hockey puck",
+          "score": 3.2542045573791256e-06
+        }
+      ],
+      "animals": [
+        {
+          "label": "coyote, prairie wolf, brush wolf, Canis latrans",
+          "score": 0.9877412915229797
+        },
+        {
+          "label": "timber wolf, grey wolf, gray wolf, Canis lupus",
+          "score": 0.005250183399766684
+        },
+        {
+          "label": "red wolf, maned wolf, Canis rufus, Canis niger",
+          "score": 0.0027496153488755226
+        },
+        {
+          "label": "dhole, Cuon alpinus",
+          "score": 0.0010433864081278443
+        },
+        {
+          "label": "dingo, warrigal, warragal, Canis dingo",
+          "score": 0.0009209925192408264
+        },
+        {
+          "label": "grey fox, gray fox, Urocyon cinereoargenteus",
+          "score": 0.0008748185937292874
+        },
+        {
+          "label": "white wolf, Arctic wolf, Canis lupus tundrarum",
+          "score": 0.00022829668887425214
+        },
+        {
+          "label": "red fox, Vulpes vulpes",
+          "score": 0.0002022824191953987
+        },
+        {
+          "label": "kit fox, Vulpes macrotis",
+          "score": 5.922918353462592e-05
+        },
+        {
+          "label": "Eskimo dog, husky",
+          "score": 3.221788938390091e-05
+        }
+      ]
+    },
+    "reasoning": [
+      "wildlife model found relevant predictions",
+      "animals model found relevant predictions",
+      "Confidence 1.000 above threshold 0.1"
+    ]
+  },
+  "red_fox.jpg": {
+    "image_path": "red_fox.jpg",
+    "expected_species": "fox",
+    "verified": true,
+    "confidence": 0.9995792508125305,
+    "predictions": {
+      "wildlife": [
+        {
+          "label": "red fox, Vulpes vulpes",
+          "score": 0.9995792508125305
+        },
+        {
+          "label": "grey fox, gray fox, Urocyon cinereoargenteus",
+          "score": 0.00015246936527546495
+        },
+        {
+          "label": "Arctic fox, white fox, Alopex lagopus",
+          "score": 4.722199810203165e-05
+        },
+        {
+          "label": "kit fox, Vulpes macrotis",
+          "score": 1.2579791473399382e-05
+        },
+        {
+          "label": "red wolf, maned wolf, Canis rufus, Canis niger",
+          "score": 9.131400474871043e-06
+        },
+        {
+          "label": "barrow, garden cart, lawn cart, wheelbarrow",
+          "score": 6.687303994112881e-06
+        },
+        {
+          "label": "dhole, Cuon alpinus",
+          "score": 5.658190730173374e-06
+        },
+        {
+          "label": "fox squirrel, eastern fox squirrel, Sciurus niger",
+          "score": 3.968526016251417e-06
+        },
+        {
+          "label": "coyote, prairie wolf, brush wolf, Canis latrans",
+          "score": 3.6420990454644198e-06
+        },
+        {
+          "label": "white wolf, Arctic wolf, Canis lupus tundrarum",
+          "score": 2.679682438611053e-06
+        }
+      ],
+      "animals": [
+        {
+          "label": "red fox, Vulpes vulpes",
+          "score": 0.957127034664154
+        },
+        {
+          "label": "kit fox, Vulpes macrotis",
+          "score": 0.02738591469824314
+        },
+        {
+          "label": "grey fox, gray fox, Urocyon cinereoargenteus",
+          "score": 0.010603041388094425
+        },
+        {
+          "label": "dhole, Cuon alpinus",
+          "score": 0.0013487301766872406
+        },
+        {
+          "label": "Arctic fox, white fox, Alopex lagopus",
+          "score": 0.0010940467473119497
+        },
+        {
+          "label": "coyote, prairie wolf, brush wolf, Canis latrans",
+          "score": 0.00033296688343398273
+        },
+        {
+          "label": "red wolf, maned wolf, Canis rufus, Canis niger",
+          "score": 0.00024076284898910671
+        },
+        {
+          "label": "dingo, warrigal, warragal, Canis dingo",
+          "score": 0.00023626329493708909
+        },
+        {
+          "label": "weasel",
+          "score": 0.0001369849924230948
+        },
+        {
+          "label": "white wolf, Arctic wolf, Canis lupus tundrarum",
+          "score": 7.59224858484231e-05
+        }
+      ]
+    },
+    "reasoning": [
+      "wildlife model found relevant predictions",
+      "animals model found relevant predictions",
+      "Confidence 1.000 above threshold 0.1"
+    ]
+  }
+}
