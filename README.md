@@ -1,19 +1,27 @@
-# Canid Family Tree Visualization with CV Verification
+# Canid Species Project: Dynamic Pipeline with Computer Vision Verification
 
-This project creates comprehensive diagrams explaining the taxonomic relationships between foxes, coyotes, and wolves, complete with computer vision verification of species accuracy.
+A comprehensive scientific pipeline that generates taxonomic visualizations, downloads verified images, and creates dynamic species guides with computer vision validation. Features professional mamba environment management and fully reproducible workflows.
+
+## 🎯 Main Deliverable
+
+**`canid_species_guide.md`** - A dynamically generated comprehensive guide comparing Gray Wolves, Coyotes, and Red Foxes with:
+- Embedded taxonomic diagrams
+- Wikipedia Commons images with dynamic paths
+- Computer vision verification results
+- Scientific accuracy validation
 
 ## 🚀 Quick Start
 
 ### Prerequisites
-- [Mamba/Miniforge](https://github.com/conda-forge/miniforge) (recommended) or Conda
+- [Mamba/Miniforge](https://github.com/conda-forge/miniforge) (recommended for scientific computing)
 
-### Setup
+### Complete Setup & Execution
 ```bash
-# 1. Clone the repository
+# 1. Clone and enter the repository
 git clone <repository-url>
 cd agent_demo
 
-# 2. Create the mamba environment
+# 2. Create the mamba environment (one-time setup)
 mamba env create -f environment.yml
 
 # 3. Activate the environment
@@ -23,134 +31,255 @@ mamba activate canid-species-project
 ./run.sh reproduce
 ```
 
-### Usage
+That's it! The pipeline will generate everything automatically with dynamic image paths.
+
+## 🔄 Complete Workflow Pipeline
+
+The project implements a 4-step scientific pipeline that generates content dynamically:
+
+### **Step 1: Generate Taxonomic Diagrams**
 ```bash
-# Complete workflow
-./run.sh reproduce
+python src/canid_family_tree.py
+```
+**Outputs:**
+- `output/diagrams/canid_family_tree.png` - Complete taxonomic tree
+- `output/diagrams/canid_comparison.png` - Species comparison chart
 
-# Clean and regenerate everything
-./run.sh clean && ./run.sh reproduce
+### **Step 2: Download Verified Images**
+```bash
+python src/wikipedia_api_download.py
+```
+**Process:**
+- Searches Wikipedia Commons API using scientific names
+- Downloads verified images for Gray Wolf, Coyote, Red Fox
+- Creates `output/reports/download_metadata.json` with dynamic path mappings
 
-# Individual components
-./run.sh diagrams    # Generate diagrams only
-./run.sh images      # Download images only
-./run.sh verify      # Run CV verification only
-./run.sh guide       # Generate guide only
-./run.sh status      # Check project status
+**Outputs:**
+- `output/images/gray_wolf.jpg`
+- `output/images/coyote.jpg`
+- `output/images/red_fox.jpg`
+- `output/reports/download_metadata.json` ← **Key for dynamic paths**
 
-# Get help
-./run.sh help
+### **Step 3: Computer Vision Verification**
+```bash
+python src/cv_image_verification.py
+```
+**Process:**
+- Verifies species accuracy using ResNet-50 and Vision Transformer models
+- Validates scientific names and confidence scores
+- Creates detailed verification reports
+
+**Outputs:**
+- `output/reports/cv_verification_results.json`
+
+### **Step 4: Generate Dynamic Guide** ⭐
+```bash
+python src/generate_guide.py
+```
+**Dynamic Process:**
+1. **Reads pipeline results:**
+   ```python
+   download_metadata = load_download_metadata()  # Step 2 results
+   cv_results = load_cv_verification_results()   # Step 3 results
+   ```
+
+2. **Dynamically determines image paths:**
+   ```python
+   wolf_image = get_image_path_for_species('Gray Wolf', download_metadata)
+   coyote_image = get_image_path_for_species('Coyote', download_metadata)
+   fox_image = get_image_path_for_species('Red Fox', download_metadata)
+   ```
+
+3. **Generates markdown with dynamic content:**
+   ```python
+   markdown_content = f"""
+   ![Gray Wolf]({wolf_image})  # Dynamic path from pipeline!
+   ![Coyote]({coyote_image})   # No hardcoded paths!
+   ![Red Fox]({fox_image})     # Always current!
+   """
+   ```
+
+**Final Output:**
+- `canid_species_guide.md` ← **Main deliverable with dynamic paths**
+
+## 🎮 Launcher Script Commands
+
+The `run.sh` script provides easy access to all functionality:
+
+```bash
+# Complete workflows
+./run.sh reproduce          # Full 4-step pipeline
+./run.sh clean              # Interactive cleanup of all outputs
+./run.sh status             # Comprehensive project status
+
+# Individual steps
+./run.sh diagrams           # Step 1: Generate diagrams only
+./run.sh images             # Step 2: Download images only
+./run.sh verify             # Step 3: CV verification only
+./run.sh guide              # Step 4: Generate guide only
+
+# Information
+./run.sh help               # Show all available commands
 ```
 
-## 🎯 Project Overview
+## 🔍 Why Dynamic Paths Matter
 
-- **Main Deliverable**: `canid_species_guide.md` - Complete guide with embedded diagrams and verified images
-- **Verification Method**: Computer vision models verify all species images with 96%+ confidence
-- **Image Source**: Wikipedia Commons via API with scientific name validation
-- **Dependencies**: Managed with mamba for reproducible scientific computing environment
+### **Before (Hardcoded):**
+```markdown
+![Gray Wolf](../images/wolf.jpg)  # ❌ Fixed, brittle
+```
 
-## 📊 Generated Outputs
+### **After (Dynamic):**
+```markdown
+![Gray Wolf](output/images/gray_wolf.jpg)  # ✅ Generated from pipeline
+```
 
-### 1. Taxonomic Family Tree (`canid_family_tree.png`)
-- Shows the complete taxonomic classification from Kingdom to Species
-- Highlights the relationships within the Canidae family
-- Emphasizes that foxes, coyotes, and wolves are all canids but have different levels of relatedness
-- Color-coded by taxonomic level for easy understanding
+### **Key Benefits:**
+- ✅ **Always current**: Paths reflect actual pipeline results
+- ✅ **No broken links**: Images guaranteed to exist when guide is generated
+- ✅ **Flexible sources**: Can adapt to different image sources/formats
+- ✅ **Reproducible**: Fresh generation ensures consistency
+- ✅ **Self-documenting**: Metadata tracks image sources and verification
 
-### 2. Comparative Characteristics (`canid_comparison.png`)
-- Bar chart comparing key characteristics across the three animal groups
-- Includes size, social behavior, diet, habitat adaptability, and human interaction
-- Helps visualize the practical differences between these species
+## 📊 Pipeline Outputs & Status
 
-### 3. Verified Species Images
-- **Gray Wolf** (`gray_wolf.jpg`): 96.6% CV confidence, 3440x2664px, 5.3MB
-- **Coyote** (`coyote.jpg`): 99.9% CV confidence, 960x640px, 72KB
-- **Red Fox** (`red_fox.jpg`): 99.9% CV confidence, 960x640px, 87KB
-
-## 🔬 Computer Vision Verification
-
-All images are verified using dual CV models:
-- **ResNet-50 Wildlife Classifier**: Specialized for animal recognition
-- **Vision Transformer Fine-grained Classifier**: Distinguishes similar species
-
-Results saved in `cv_verification_results.json` with detailed confidence scores and scientific name validation.
-
-## 🚀 Quick Start - Full Reproduction
-
+Check complete project status anytime:
 ```bash
-# Run complete reproduction workflow (easiest method)
-./run.sh
-
-# Alternative: run from src directory
-cd src && ./reproduce_project.py
-
-# Check project status
 ./run.sh status
-
-# View the final guide
-# Open canid_species_guide.md in any markdown viewer
 ```
 
-## 📋 Step-by-Step Reproduction
+**Example output:**
+```
+🔍 CANID PROJECT STATUS CHECK
+==============================
 
-### Option 1: Using Launcher Script (Recommended)
-```bash
-./run.sh reproduce    # Complete workflow
-./run.sh diagrams     # Generate diagrams only
-./run.sh images       # Download images only
-./run.sh verify       # Run CV verification only
-./run.sh status       # Check project status
+📁 Source files: ✅ 5/5 present
+🖼️ Generated content: ✅ 5/5 present
+📄 Verification results: ✅ Present
+🎯 Project completeness: ✅ 10/10 files complete
 ```
 
-### Option 2: Manual Steps
-```bash
-cd src
-python canid_family_tree.py          # Generate diagrams
-python wikipedia_api_download.py     # Download images
-python cv_image_verification.py      # Run CV verification
-```## 🧬 Key Insights
+## 🧬 Scientific Accuracy Features
 
-### Taxonomic Relationships:
-- **Wolves and Coyotes**: Very closely related (same genus: *Canis*)
-- **Foxes**: More distantly related (different genus: *Vulpes* or *Urocyon*)
-- All three belong to the Canidae family but represent different evolutionary branches
+### **Computer Vision Verification:**
+- **Dual-model validation**: ResNet-50 + Vision Transformer
+- **Confidence thresholds**: 95%+ required for acceptance
+- **Scientific name validation**: Taxonomic accuracy checking
+- **False positive detection**: Rejects misidentified images
 
-### Behavioral/Physical Differences:
-- **Wolves (*Canis lupus*)**: Largest, highly social pack hunters, primarily carnivorous
-- **Coyotes (*Canis latrans*)**: Medium-sized, flexible social structure, highly adaptable
-- **Foxes (*Vulpes* spp.)**: Smallest, mostly solitary, omnivorous diet
+### **Wikipedia Commons Integration:**
+- **API-based search**: Scientific name + visual characteristics
+- **Multiple fallback strategies**: Ensures image availability
+- **Source attribution**: Full provenance tracking
+- **Quality filtering**: Size, format, and content validation
+
+### **Taxonomic Accuracy:**
+- **Current classification**: Based on latest phylogenetic research
+- **Proper scientific names**: *Canis lupus*, *Canis latrans*, *Vulpes vulpes*
+- **Relationship mapping**: Accurate evolutionary distances
+- **Behavioral data**: Peer-reviewed ecological information
 
 ## 📁 Project Structure
 
 ```
 agent_demo/
-├── 📄 README.md                          # This documentation
-├── 📄 canid_species_guide.md            # 🎯 MAIN DELIVERABLE
-├── 📄 run.sh                            # 🚀 Easy launcher script
-├── 📂 src/                               # All source code
-│   ├── canid_family_tree.py             # Diagram generator
-│   ├── wikipedia_api_download.py        # Image downloader
-│   ├── cv_image_verification.py         # CV verification
-│   ├── reproduce_project.py             # Complete workflow
-│   └── check_project_status.sh          # Status checker
-└── 📂 output/                            # Generated content
-    ├── 📂 diagrams/                      # Scientific visualizations
-    ├── 📂 images/                        # Verified photos
-    └── 📂 reports/                       # CV results & metadata
+├── 📄 README.md                          # This comprehensive documentation
+├── 📄 environment.yml                    # Mamba environment specification
+├── 📄 run.sh                            # 🚀 Professional launcher script
+├── 📄 .gitignore                        # Excludes generated content
+│
+├── 📂 src/                               # Source code (tracked in git)
+│   ├── canid_family_tree.py             # Step 1: Diagram generation
+│   ├── wikipedia_api_download.py        # Step 2: Image downloading + metadata
+│   ├── cv_image_verification.py         # Step 3: Computer vision verification
+│   ├── generate_guide.py                # Step 4: Dynamic guide generation
+│   └── reproduce_project.py             # Complete pipeline orchestration
+│
+├── 📄 canid_species_guide.md            # 🎯 MAIN DELIVERABLE (generated)
+│
+└── 📂 output/                            # Generated content (git-ignored)
+    ├── 📂 diagrams/
+    │   ├── canid_family_tree.png         # Taxonomic visualization
+    │   └── canid_comparison.png          # Species comparison chart
+    ├── 📂 images/
+    │   ├── gray_wolf.jpg                 # Verified species images
+    │   ├── coyote.jpg
+    │   └── red_fox.jpg
+    └── 📂 reports/
+        ├── download_metadata.json        # 🔑 Dynamic path source
+        └── cv_verification_results.json  # Verification details
 ```
 
-## 🔧 Requirements
+## 🔧 Environment Management
 
+### **Why Mamba?**
+- **Scientific computing focus**: Optimized for data science packages
+- **Faster dependency resolution**: Significantly quicker than conda
+- **Better conflict handling**: More reliable environment creation
+- **PyTorch integration**: Seamless GPU/CPU package management
+
+### **Environment Details:**
+```yaml
+name: canid-species-project
+dependencies:
+  - python=3.12
+  - pytorch, torchvision    # Computer vision models
+  - transformers           # Vision Transformer
+  - matplotlib, seaborn    # Scientific visualization
+  - networkx              # Graph/tree visualization
+  - requests              # Wikipedia API access
+  - pillow                # Image processing
+  - pandas                # Data handling
+```
+
+### **Environment Commands:**
 ```bash
-pip install matplotlib networkx seaborn pandas requests torch torchvision transformers pillow numpy
+# Create (one-time)
+mamba env create -f environment.yml
+
+# Activate (each session)
+mamba activate canid-species-project
+
+# Update (when environment.yml changes)
+mamba env update -f environment.yml
+
+# Remove (cleanup)
+mamba env remove -n canid-species-project
 ```
 
 ## 🎉 Advanced Features
 
-- **Multi-model CV verification** ensures species accuracy
-- **Wikipedia Commons API** provides reliable, current image sources
-- **Scientific name validation** using taxonomic search terms
-- **Confidence scoring** for all verification decisions
-- **Complete reproducibility** with automated scripts
+### **Clean/Reproduce Workflow:**
+```bash
+./run.sh clean              # Interactive cleanup with confirmation
+./run.sh reproduce          # Fresh generation from scratch
+```
 
-The project demonstrates the gold standard for scientific image verification using computer vision!
+### **Individual Component Testing:**
+```bash
+./run.sh diagrams && ./run.sh status    # Test diagram generation
+./run.sh images && ./run.sh status      # Test image pipeline
+```
+
+### **Status Monitoring:**
+- Real-time file size tracking
+- Completion percentage calculation
+- Missing component identification
+- Verification status reporting
+
+### **Error Handling:**
+- Graceful degradation when components fail
+- Detailed error reporting with suggestions
+- Automatic fallback for missing dependencies
+- Resume capability for interrupted workflows
+
+## 🚀 Why This Pipeline Design?
+
+1. **Reproducibility**: Anyone can regenerate identical results
+2. **Transparency**: Full source attribution and verification
+3. **Flexibility**: Easy to modify species, add new animals, change sources
+4. **Scientific rigor**: Multi-model validation ensures accuracy
+5. **Professional deployment**: Mamba environment ensures dependency consistency
+6. **Dynamic adaptation**: Pipeline adjusts to available resources and results
+
+The project demonstrates modern best practices for scientific data pipelines with computer vision integration!
