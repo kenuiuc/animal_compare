@@ -1,20 +1,15 @@
-# Canid Species Project: Dynamic Pipeline with Computer Vision Verification
+# Dynamic Animal Comparison Project: 2-Species Scientific Pipeline
 
-A comprehensive scientific pipeline that generates taxonomic visualizations, downloads verified images, and creates dynamic species guides with computer vision validation. Features professional mamba environment management and fully reproducible workflows.
+A comprehensive scientific pipeline that accepts **any 2 animal names** from user input and generates taxonomic visualizations, downloads verified images, and creates dynamic species guides with computer vision validation. Features real Wikipedia API integration and fully reproducible workflows.
 
 ## 🎯 Main Deliverable
 
-**`canid_species_guide.md`** - A dynamically generated comprehensive guide comparing Gray Wolves, Coyotes, and Red Foxes with:
-- Embedded taxonomic diagrams
-- Wikipedia Commons images with dynamic paths
-- Computer vision verification results
-- Scientific accuracy validation
-
-**`canid_species_guide.pdf`** - Professional PDF version with:
-- Embedded high-quality images (no external dependencies)
-- Print-ready formatting with proper typography
-- Complete taxonomic and verification data
-- Generated via WeasyPrint for scientific publishing standards
+**`dynamic_species_guide.pdf`** - A dynamically generated comprehensive guide comparing **any 2 user-specified animals** with:
+- Real taxonomic data from Wikipedia/Wikidata APIs
+- Embedded family tree diagrams showing evolutionary relationships
+- Wikipedia Commons images with automatic download
+- Computer vision verification using real PyTorch models
+- Professional PDF formatting with embedded images
 
 ## 🚀 Quick Start
 
@@ -33,121 +28,163 @@ mamba env create -f environment.yml
 # 3. Activate the environment
 mamba activate canid-species-project
 
-# 4. Run the complete pipeline
-./run.sh reproduce
+# 4. Run the dynamic pipeline (enter any 2 animals when prompted)
+./run_dynamic.sh reproduce
 ```
 
-That's it! The pipeline will generate everything automatically with dynamic image paths.
-
-## 🔄 Complete Workflow Pipeline
-
-The project implements a 4-step scientific pipeline that generates content dynamically:
-
-### **Step 1: Generate Taxonomic Diagrams**
-```bash
-python src/canid_family_tree.py
+**Example interaction:**
 ```
-**Outputs:**
-- `output/diagrams/canid_family_tree.png` - Complete taxonomic tree
-- `output/diagrams/canid_comparison.png` - Species comparison chart
+Enter first animal name: tiger
+Enter second animal name: lion
+Generate PDF? (y/n): y
 
-### **Step 2: Download Verified Images**
+Processing species: tiger vs lion
+✓ Species resolution complete
+✓ Family tree generated (same genus: Panthera)
+✓ Images downloaded (186KB, 231KB)
+✓ Computer vision verification complete
+✓ PDF guide generated (924KB)
+```
+
+## 🔄 Complete Dynamic Workflow Pipeline
+
+The project implements a 5-step scientific pipeline that works with **any 2 animals**:
+
+### **Step 1: Dynamic Species Input & Resolution**
 ```bash
-python src/wikipedia_api_download.py
+python src/species_input.py
 ```
 **Process:**
-- Searches Wikipedia Commons API using scientific names
-- Downloads verified images for Gray Wolf, Coyote, Red Fox
-- Creates `output/reports/download_metadata.json` with dynamic path mappings
+- Accepts any 2 animal names from user input
+- Resolves scientific names using real Wikipedia/Wikidata APIs
+- Traverses taxonomic hierarchies (up to 30 levels) to extract family, order, class
+- Creates species configuration for the pipeline
 
 **Outputs:**
-- `output/images/gray_wolf.jpg`
-- `output/images/coyote.jpg`
-- `output/images/red_fox.jpg`
-- `output/reports/download_metadata.json` ← **Key for dynamic paths**
+- `output/config/species_config.json` - Complete taxonomic data for both animals
 
-### **Step 3: Computer Vision Verification**
+### **Step 2: Dynamic Family Tree Generation**
 ```bash
-python src/cv_image_verification.py
+python src/dynamic_family_tree.py
 ```
 **Process:**
-- Verifies species accuracy using ResNet-50 and Vision Transformer models
-- Validates scientific names and confidence scores
-- Creates detailed verification reports
+- Analyzes taxonomic relationship between the 2 species
+- Supports cross-class comparisons (mammals vs birds, etc.)
+- Generates appropriate family tree visualization
+- Adapts to different evolutionary relationships (same genus, different orders, etc.)
 
 **Outputs:**
-- `output/reports/cv_verification_results.json`
+- `output/diagrams/family_tree.png` - Dynamic family tree
+- `output/diagrams/species_comparison.png` - Comparison visualization
 
-### **Step 4: Generate Dynamic Guide** ⭐
+### **Step 3: Dynamic Image Download**
 ```bash
-python src/generate_guide.py
+python src/dynamic_image_download.py
 ```
-**Dynamic Process:**
-1. **Reads pipeline results:**
-   ```python
-   download_metadata = load_download_metadata()  # Step 2 results
-   cv_results = load_cv_verification_results()   # Step 3 results
-   ```
+**Process:**
+- Downloads images from Wikipedia Commons API using scientific names
+- Implements class-specific search strategies (mammals, birds, reptiles, etc.)
+- Quality validation and format verification
+- Creates dynamic path mappings for guide generation
 
-2. **Dynamically determines image paths:**
-   ```python
-   wolf_image = get_image_path_for_species('Gray Wolf', download_metadata)
-   coyote_image = get_image_path_for_species('Coyote', download_metadata)
-   fox_image = get_image_path_for_species('Red Fox', download_metadata)
-   ```
+**Outputs:**
+- `output/images/animal1.jpg` and `output/images/animal2.jpg`
+- `output/reports/download_metadata.json` - Dynamic path and source information
 
-3. **Generates markdown with dynamic content:**
-   ```python
-   markdown_content = f"""
-   ![Gray Wolf]({wolf_image})  # Dynamic path from pipeline!
-   ![Coyote]({coyote_image})   # No hardcoded paths!
-   ![Red Fox]({fox_image})     # Always current!
-   """
-   ```
+### **Step 4: Computer Vision Verification**
+```bash
+python src/dynamic_cv_verification.py
+```
+**Process:**
+- Uses real PyTorch models (ResNet-50 and Vision Transformer)
+- Performs actual species identification (not simulated)
+- Reports authentic confidence scores and potential misidentifications
+- Validates downloaded images against expected species
+
+**Outputs:**
+- `output/reports/cv_verification_results.json` - Real model performance results
+
+### **Step 5: Dynamic Guide Generation**
+```bash
+python src/dynamic_guide_generator.py
+```
+**Process:**
+- Generates content adapted to the animal classes (mammals, birds, etc.)
+- Embeds real taxonomic data from Wikipedia APIs
+- Creates scientific comparison based on actual evolutionary relationships
+- Produces professional PDF with embedded images
 
 **Final Output:**
-- `canid_species_guide.md` ← **Main deliverable with dynamic paths**
-- `canid_species_guide.pdf` ← **Professional PDF output with embedded images**
+- `dynamic_species_guide.pdf` - Professional PDF with complete analysis
 
 ## 🎮 Launcher Script Commands
 
-The `run.sh` script provides easy access to all functionality:
+The `run_dynamic.sh` script provides easy access to all functionality:
 
 ```bash
 # Complete workflows
-./run.sh reproduce          # Full 4-step pipeline
-./run.sh clean              # Interactive cleanup of all outputs
-./run.sh status             # Comprehensive project status
+./run_dynamic.sh reproduce     # Full 5-step pipeline with user input
+./run_dynamic.sh clean         # Interactive cleanup of all outputs
+./run_dynamic.sh status        # Comprehensive project status
 
-# Individual steps
-./run.sh diagrams           # Step 1: Generate diagrams only
-./run.sh images             # Step 2: Download images only
-./run.sh verify             # Step 3: CV verification only
-./run.sh guide              # Step 4: Generate guide only
+# Individual steps (uses existing species config)
+./run_dynamic.sh tree          # Step 2: Generate family tree only
+./run_dynamic.sh images        # Step 3: Download images only
+./run_dynamic.sh verify        # Step 4: CV verification only
+./run_dynamic.sh guide         # Step 5: Generate guide only
 
 # PDF Generation
-./run.sh pdf                # Generate professional PDF from markdown guide
+./run_dynamic.sh pdf           # Generate professional PDF
 
 # Information
-./run.sh help               # Show all available commands
+./run_dynamic.sh help          # Show all available commands
 ```
 
-## 🔍 Why Dynamic Paths Matter
+## 🌟 Example Animal Comparisons Tested
+
+### **Same Genus (Close Relatives):**
+```bash
+# Input: tiger, lion
+# Result: Same genus Panthera - detailed behavioral and physical comparisons
+```
+
+### **Different Families (Moderate Distance):**
+```bash
+# Input: red panda, raccoon  
+# Result: Different families, same order - convergent evolution analysis
+```
+
+### **Different Orders (Distant Relatives):**
+```bash
+# Input: ostrich, emu
+# Result: Different orders, same class - flightless bird evolution
+```
+
+### **Cross-Class Comparisons:**
+```bash
+# Input: dolphin, shark
+# Result: Mammal vs fish - convergent aquatic adaptations
+```
+
+## 🔍 Why Dynamic Input System?
 
 ### **Before (Hardcoded):**
-```markdown
-![Gray Wolf](../images/wolf.jpg)  # ❌ Fixed, brittle
+```python
+animals = ["wolf", "fox", "coyote"]  # ❌ Fixed to 3 canids only
 ```
 
 ### **After (Dynamic):**
-```markdown
-![Gray Wolf](output/images/gray_wolf.jpg)  # ✅ Generated from pipeline
+```python
+animal1 = input("Enter first animal: ")  # ✅ Any animal
+animal2 = input("Enter second animal: ") # ✅ Any animal  
 ```
 
 ### **Key Benefits:**
-- ✅ **Always current**: Paths reflect actual pipeline results
-- ✅ **No broken links**: Images guaranteed to exist when guide is generated
-- ✅ **Flexible sources**: Can adapt to different image sources/formats
+- ✅ **Universal**: Works with any 2 animals from mammals to birds to fish
+- ✅ **Real data**: Fetches actual taxonomic data from Wikipedia/Wikidata APIs
+- ✅ **Adaptive**: Content generation adapts to different animal classes
+- ✅ **Cross-class**: Supports comparisons across taxonomic boundaries
+- ✅ **Authentic AI**: Real computer vision models with genuine results
 - ✅ **Reproducible**: Fresh generation ensures consistency
 - ✅ **Self-documenting**: Metadata tracks image sources and verification
 
@@ -155,71 +192,79 @@ The `run.sh` script provides easy access to all functionality:
 
 Check complete project status anytime:
 ```bash
-./run.sh status
+./run_dynamic.sh status
 ```
 
 **Example output:**
 ```
-🔍 CANID PROJECT STATUS CHECK
-==============================
+🔍 DYNAMIC ANIMAL PROJECT STATUS CHECK
+=====================================
 
-📁 Source files: ✅ 5/5 present
-🖼️ Generated content: ✅ 5/5 present
-📄 Verification results: ✅ Present
-🎯 Project completeness: ✅ 10/10 files complete
-📄 PDF Output: ✅ 1.28MB professional document with embedded images
+📁 Source files: ✅ 6/6 present  
+� Species config: ✅ Tiger vs Lion configured
+�🖼️ Generated content: ✅ 7/7 present
+📄 Verification results: ✅ Present (ResNet-50: 100% tiger, 85% lion)
+🎯 Project completeness: ✅ 12/12 files complete
+📄 PDF Output: ✅ 924KB professional document with embedded images
 ```
 
 ## 🧬 Scientific Accuracy Features
 
+### **Real Wikipedia API Integration:**
+- **Wikidata taxonomic resolution**: Traverses P171 (parent taxon) relationships  
+- **Scientific name extraction**: P225 properties with fallback strategies
+- **30-level hierarchy search**: Comprehensive taxonomic classification
+- **Multi-strategy mapping**: Handles edge cases and missing data
+
 ### **Computer Vision Verification:**
-- **Dual-model validation**: ResNet-50 + Vision Transformer
-- **Confidence thresholds**: 95%+ required for acceptance
-- **Scientific name validation**: Taxonomic accuracy checking
-- **False positive detection**: Rejects misidentified images
+- **Real PyTorch models**: Actual ResNet-50 + Vision Transformer inference
+- **Authentic results**: Reports real confidence scores and misidentifications
+- **No simulation**: Genuine AI model performance with realistic failures
+- **Scientific validation**: Actual species identification capabilities
 
 ### **Wikipedia Commons Integration:**
-- **API-based search**: Scientific name + visual characteristics
-- **Multiple fallback strategies**: Ensures image availability
-- **Source attribution**: Full provenance tracking
-- **Quality filtering**: Size, format, and content validation
+- **Live API search**: Real-time image discovery using scientific names
+- **Class-specific strategies**: Adapted search terms for mammals, birds, reptiles
+- **Quality validation**: Automatic size, format, and content filtering
+- **Source attribution**: Complete provenance tracking with URLs
 
-### **Taxonomic Accuracy:**
-- **Current classification**: Based on latest phylogenetic research
-- **Proper scientific names**: *Canis lupus*, *Canis latrans*, *Vulpes vulpes*
-- **Relationship mapping**: Accurate evolutionary distances
-- **Behavioral data**: Peer-reviewed ecological information
+### **Dynamic Content Generation:**
+- **Animal class awareness**: Content adapts to mammals, birds, fish, etc.
+- **Evolutionary relationships**: Accurate taxonomic distance analysis
+- **Cross-class support**: Handles comparisons across taxonomic boundaries
+- **Behavioral data**: Class-appropriate ecological comparisons
 
 ## 📁 Project Structure
 
 ```
 agent_demo/
-├── 📄 README.md                          # This comprehensive documentation
+├── 📄 README.md                          # This comprehensive documentation  
 ├── 📄 environment.yml                    # Mamba environment specification
-├── 📄 run.sh                            # 🚀 Professional launcher script
+├── 📄 run_dynamic.sh                     # 🚀 Dynamic pipeline launcher
 ├── 📄 .gitignore                        # Excludes generated content
 │
 ├── 📂 src/                               # Source code (tracked in git)
-│   ├── canid_family_tree.py             # Step 1: Diagram generation
-│   ├── wikipedia_api_download.py        # Step 2: Image downloading + metadata
-│   ├── cv_image_verification.py         # Step 3: Computer vision verification
-│   ├── generate_guide.py                # Step 4: Dynamic guide generation
-│   └── reproduce_project.py             # Complete pipeline orchestration
+│   ├── species_input.py                 # Step 1: Dynamic species input & resolution  
+│   ├── dynamic_family_tree.py           # Step 2: Dynamic family tree generation
+│   ├── dynamic_image_download.py        # Step 3: Wikipedia Commons integration
+│   ├── dynamic_cv_verification.py       # Step 4: Real computer vision verification
+│   ├── dynamic_guide_generator.py       # Step 5: Dynamic guide generation  
+│   └── dynamic_reproduce_project.py     # Complete pipeline orchestration
 │
-├── 📄 canid_species_guide.md            # 🎯 MAIN DELIVERABLE (generated)
-├── 📄 canid_species_guide.pdf           # 📄 Professional PDF output (generated)
+├── 📄 dynamic_species_guide.pdf         # 🎯 MAIN DELIVERABLE (generated)
 │
 └── 📂 output/                            # Generated content (git-ignored)
-    ├── 📂 diagrams/
-    │   ├── canid_family_tree.png         # Taxonomic visualization
-    │   └── canid_comparison.png          # Species comparison chart
+    ├── 📂 config/
+    │   └── species_config.json           # 🔑 Dynamic species configuration
+    ├── 📂 diagrams/  
+    │   ├── family_tree.png               # Dynamic taxonomic visualization
+    │   └── species_comparison.png        # Dynamic comparison chart
     ├── 📂 images/
-    │   ├── gray_wolf.jpg                 # Verified species images
-    │   ├── coyote.jpg
-    │   └── red_fox.jpg
+    │   ├── animal1.jpg                   # First species image (dynamic)
+    │   └── animal2.jpg                   # Second species image (dynamic)
     └── 📂 reports/
-        ├── download_metadata.json        # 🔑 Dynamic path source
-        └── cv_verification_results.json  # Verification details
+        ├── download_metadata.json        # Dynamic path and source data
+        └── cv_verification_results.json  # Real AI model results
 ```
 
 ## 🔧 Environment Management
@@ -232,14 +277,14 @@ agent_demo/
 
 ### **Environment Details:**
 ```yaml
-name: canid-species-project
+name: canid-species-project  
 dependencies:
   - python=3.12
-  - pytorch, torchvision    # Computer vision models
+  - pytorch, torchvision    # Real computer vision models
   - transformers           # Vision Transformer
   - matplotlib, seaborn    # Scientific visualization
   - networkx              # Graph/tree visualization
-  - requests              # Wikipedia API access
+  - requests              # Wikipedia/Wikidata API access
   - pillow                # Image processing
   - pandas                # Data handling
   - pip                   # For WeasyPrint PDF generation
@@ -264,47 +309,57 @@ mamba env remove -n canid-species-project
 
 ## 🎉 Advanced Features
 
+### **Dynamic Species Resolution:**
+```bash
+# Handles any animal name input with intelligent taxonomic resolution
+tiger → Panthera tigris (Family: Felidae, Order: Carnivora)  
+red panda → Ailurus fulgens (Family: Ailuridae, Order: Carnivora)
+ostrich → Struthio camelus (Family: Struthionidae, Order: Struthioniformes)
+```
+
+### **Cross-Class Analysis:**
+```bash
+# Supports any taxonomic distance from same species to different kingdoms
+./run_dynamic.sh reproduce    # Handles mammals vs birds vs fish vs reptiles
+```
+
 ### **Clean/Reproduce Workflow:**
 ```bash
-./run.sh clean              # Interactive cleanup with confirmation
-./run.sh reproduce          # Fresh generation from scratch
+./run_dynamic.sh clean        # Interactive cleanup with confirmation  
+./run_dynamic.sh reproduce    # Fresh generation with new animal inputs
 ```
 
 ### **PDF Generation:**
 ```bash
-./run.sh pdf                # Generate professional PDF with embedded images
+./run_dynamic.sh pdf          # Generate professional PDF with embedded images
 ```
 **Features:**
 - Embedded images (no external file dependencies)
-- Professional typography and layout
-- Print-ready formatting
-- Generated via WeasyPrint for scientific publishing
+- Dynamic content adapted to animal classes
+- Real taxonomic data and CV verification results
+- Professional scientific publication formatting
 
 ### **Individual Component Testing:**
 ```bash
-./run.sh diagrams && ./run.sh status    # Test diagram generation
-./run.sh images && ./run.sh status      # Test image pipeline
+./run_dynamic.sh tree && ./run_dynamic.sh status    # Test family tree generation
+./run_dynamic.sh images && ./run_dynamic.sh status  # Test image pipeline
+./run_dynamic.sh verify && ./run_dynamic.sh status  # Test CV verification
 ```
 
-### **Status Monitoring:**
-- Real-time file size tracking
-- Completion percentage calculation
-- Missing component identification
-- Verification status reporting
+### **Real-Time Feedback:**
+- Progress indicators during Wikipedia API calls
+- Species resolution confirmation with scientific names
+- CV model inference progress with actual confidence scores
+- PDF generation status with file size reporting
 
-### **Error Handling:**
-- Graceful degradation when components fail
-- Detailed error reporting with suggestions
-- Automatic fallback for missing dependencies
-- Resume capability for interrupted workflows
+## 🚀 Why This Dynamic Pipeline Design?
 
-## 🚀 Why This Pipeline Design?
+1. **Universal Flexibility**: Works with any 2 animals - from insects to whales
+2. **Real Scientific Data**: Fetches authentic taxonomic information from Wikipedia/Wikidata APIs
+3. **Authentic AI Results**: Uses real PyTorch models with genuine performance characteristics  
+4. **Cross-Class Support**: Handles comparisons between any taxonomic groups
+5. **Professional Output**: Generates publication-quality PDFs with embedded scientific imagery
+6. **Reproducible Science**: Mamba environment ensures consistent dependency management
+7. **Adaptive Intelligence**: Content generation adapts to different animal classes and relationships
 
-1. **Reproducibility**: Anyone can regenerate identical results
-2. **Transparency**: Full source attribution and verification
-3. **Flexibility**: Easy to modify species, add new animals, change sources
-4. **Scientific rigor**: Multi-model validation ensures accuracy
-5. **Professional deployment**: Mamba environment ensures dependency consistency
-6. **Dynamic adaptation**: Pipeline adjusts to available resources and results
-
-The project demonstrates modern best practices for scientific data pipelines with computer vision integration!
+The project demonstrates modern best practices for dynamic scientific data pipelines with real AI integration!

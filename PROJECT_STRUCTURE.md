@@ -1,52 +1,105 @@
 # Project Structure
 
-This document explains the organized file structure of the Canid Species Project.
+This document explains the organi### 🚀 **Easy Access** (Root)
+- `run_dynamic.sh` - **Dynamic launcher script** providing easy access to all functionality
+- Usage: `./run_dynamic.sh [command]` where command can be:
+  - `reproduce` - Complete dynamic workflow with user input (default)
+  - `status` - Project status check
+  - `tree` - Generate family tree only (uses existing config)
+  - `images` - Download images only
+  - `verify` - Run CV verification only
+  - `guide` - Generate guide only
+  - `pdf` - Generate PDF only
+  - `clean` - Interactive cleanup
+
+### 📊 **Generated Content** (`output/`)
+All files created dynamically by the source code:
+
+#### ⚙️ **Configuration** (`output/config/`)
+- `species_config.json` - Dynamic species data with taxonomic information from APIs
+
+#### 🖼️ **Diagrams** (`output/diagrams/`)
+- Scientific visualizations created dynamically for any animal pair
+
+#### 📸 **Images** (`output/images/`)
+- Real photographs downloaded from Wikipedia Commons for user-specified animals
+- All images verified using real PyTorch computer vision models
+
+#### 📋 **Reports** (`output/reports/`)
+- JSON files with real AI model verification results
+- Metadata about dynamic image sources and API responses
+
+### 🔧 **Dynamic Automation**
+- All scripts in `src/` support any 2 animals as input
+- `run_dynamic.sh` launcher coordinates the complete pipeline
+- Real Wikipedia/Wikidata API integration for taxonomic data
+- Authentic computer vision verification with PyTorch models
+
+## 🚀 **Dynamic Workflow**
+
+1. **User Input** → Species resolution via Wikipedia APIs → **Configuration files**
+2. **Dynamic Source Code** generates content → **Output directories** 
+3. **PDF guide** with embedded images and real taxonomic/CV data
+4. **Status checker** verifies dynamic pipeline completeness
+
+## ✅ **Benefits of This Dynamic Organization**
+
+- **Universal flexibility** - works with any 2 animals from any taxonomic groups
+- **Real scientific data** - fetches authentic information from Wikipedia/Wikidata APIs
+- **Authentic AI results** - uses real PyTorch models with genuine performance
+- **Version control friendly** - can gitignore output/ while preserving dynamic source
+- **Reproducible** - running source code regenerates all output for new animal pairs
+- **Professional structure** suitable for scientific collaboration and publicationtructure of the Dynamic Animal Comparison Project.
 
 ## 📁 Directory Organization
 
 ```
 agent_demo/
 ├── 📄 README.md                          # Main project documentation
-├── 📄 canid_species_guide.md            # 🎯 MAIN DELIVERABLE - Complete species guide
-├── 📄 PROJECT_STRUCTURE.md              # This documentation file
-├── 📄 run.sh                            # 🚀 LAUNCHER SCRIPT - Easy access to all commands
+├── 📄 dynamic_species_guide.pdf         # 🎯 MAIN DELIVERABLE - Dynamic species comparison
+├── 📄 PROJECT_STRUCTURE.md              # This documentation file  
+├── 📄 run_dynamic.sh                    # 🚀 LAUNCHER SCRIPT - Dynamic pipeline access
+├── 📄 environment.yml                   # Mamba environment specification
 │
-├── 📂 src/                               # 💻 ALL SOURCE CODE
-│   ├── canid_family_tree.py             #   Taxonomic diagram generator
-│   ├── wikipedia_api_download.py        #   Image downloader with API verification
-│   ├── cv_image_verification.py         #   Computer vision species verification
-│   ├── reproduce_project.py             #   Complete reproduction workflow script
-│   └── check_project_status.sh          #   Project status verification script
+├── 📂 src/                               # 💻 ALL SOURCE CODE (Dynamic System)
+│   ├── species_input.py                 #   Dynamic species input & Wikipedia resolution
+│   ├── dynamic_family_tree.py           #   Dynamic family tree generator (any animals)
+│   ├── dynamic_image_download.py        #   Wikipedia Commons API integration
+│   ├── dynamic_cv_verification.py       #   Real PyTorch model verification
+│   ├── dynamic_guide_generator.py       #   Dynamic guide generation  
+│   └── dynamic_reproduce_project.py     #   Complete dynamic workflow orchestration
 │
-├── 📂 output/                            # 📊 GENERATED CONTENT
-│   ├── 📂 diagrams/                     #   Generated scientific diagrams
-│   │   ├── canid_family_tree.png        #     Taxonomic family tree
-│   │   └── canid_comparison.png         #     Species comparison chart
+├── 📂 output/                            # 📊 GENERATED CONTENT (Dynamic)
+│   ├── 📂 config/                       #   Dynamic species configuration
+│   │   └── species_config.json          #     User-specified animals with taxonomic data
+│   │
+│   ├── 📂 diagrams/                     #   Generated scientific diagrams  
+│   │   ├── family_tree.png              #     Dynamic taxonomic family tree
+│   │   └── species_comparison.png       #     Dynamic species comparison chart
 │   │
 │   ├── 📂 images/                       #   Downloaded & verified images
-│   │   ├── gray_wolf.jpg               #     Gray Wolf (96.6% CV confidence)
-│   │   ├── coyote.jpg                  #     Coyote (99.9% CV confidence)
-│   │   └── red_fox.jpg                 #     Red Fox (99.9% CV confidence)
+│   │   ├── animal1.jpg                  #     First species (dynamic name)
+│   │   └── animal2.jpg                  #     Second species (dynamic name)  
 │   │
 │   └── 📂 reports/                      #   Verification & analysis reports
-│       ├── cv_verification_results.json #     Detailed CV verification results
-│       ├── download_metadata.json       #     Image source metadata
-│       └── wikipedia_images_verification.png # Visual verification proof
+│       ├── cv_verification_results.json #     Real AI model results
+│       └── download_metadata.json       #     Image source metadata
 ```
 
 ## 🎯 File Categories
 
 ### 📄 **Documentation & Main Deliverables**
-- `README.md` - Project overview and instructions
-- `canid_species_guide.md` - **Primary deliverable** with embedded diagrams and images
+- `README.md` - Project overview and dynamic system instructions
+- `dynamic_species_guide.pdf` - **Primary deliverable** with any 2 user-specified animals
 
-### 💻 **Source Code** (`src/`)
-All executable scripts and automation tools:
-- `canid_family_tree.py` - Creates taxonomic diagrams
-- `wikipedia_api_download.py` - Downloads verified images from Wikipedia Commons
-- `cv_image_verification.py` - Verifies species using computer vision models
-- `reproduce_project.py` - Orchestrates complete workflow
-- `check_project_status.sh` - Verifies project completeness
+### 💻 **Dynamic Source Code** (`src/`)
+All executable scripts for the dynamic 2-animal system:
+- `species_input.py` - Accepts any animal names, resolves via Wikipedia/Wikidata APIs
+- `dynamic_family_tree.py` - Generates family trees for any animal pair
+- `dynamic_image_download.py` - Downloads images from Wikipedia Commons
+- `dynamic_cv_verification.py` - Real PyTorch model verification (ResNet-50 + ViT)
+- `dynamic_guide_generator.py` - Generates adaptive content for any animal classes
+- `dynamic_reproduce_project.py` - Orchestrates complete dynamic workflow
 
 ### � **Easy Access** (Root)
 - `run.sh` - **Launcher script** providing easy access to all functionality
