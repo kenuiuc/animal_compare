@@ -15,30 +15,57 @@ def search_wikipedia_images(species_name, search_terms):
         # Wikipedia Commons API endpoint
         api_url = "https://commons.wikimedia.org/w/api.php"
 
-        params = {
-            'action': 'query',
-            'format': 'json',
-            'list': 'search',
-            'srsearch': f'filetype:bitmap {" ".join(search_terms)}',
-            'srnamespace': 6,  # File namespace
-            'srlimit': 10
-        }
+        # Try different search strategies
+        search_strategies = [
+            f'filetype:bitmap {" ".join(search_terms)}',
+            f'{search_terms[0]} animal',  # Use scientific name
+            f'{search_terms[1] if len(search_terms) > 1 else search_terms[0]}',  # Use common name
+            f'"{search_terms[0]}"',  # Exact scientific name match
+        ]
 
-        response = requests.get(api_url, params=params, timeout=15)
-        response.raise_for_status()
-        data = response.json()
+        all_results = []
+        
+        for strategy in search_strategies:
+            params = {
+                'action': 'query',
+                'format': 'json',
+                'list': 'search',
+                'srsearch': strategy,
+                'srnamespace': 6,  # File namespace
+                'srlimit': 5
+            }
 
-        if 'query' in data and 'search' in data['query']:
-            results = data['query']['search']
-            print(f"🔍 Found {len(results)} potential images for {species_name}")
+            response = requests.get(api_url, params=params, timeout=15)
+            response.raise_for_status()
+            data = response.json()
 
-            for i, result in enumerate(results[:5], 1):
+            if 'query' in data and 'search' in data['query']:
+                results = data['query']['search']
+                print(f"🔍 Strategy '{strategy}': Found {len(results)} potential images")
+                all_results.extend(results)
+                
+                # If we have enough results, break
+                if len(all_results) >= 5:
+                    break
+            else:
+                print(f"🔍 Strategy '{strategy}': No results")
+
+        # Remove duplicates while preserving order
+        seen_titles = set()
+        unique_results = []
+        for result in all_results:
+            if result['title'] not in seen_titles:
+                unique_results.append(result)
+                seen_titles.add(result['title'])
+
+        if unique_results:
+            print(f"🔍 Found {len(unique_results)} unique images for {species_name}")
+            for i, result in enumerate(unique_results[:5], 1):
                 title = result['title']
                 print(f"  {i}. {title}")
-
-            return results[:5]  # Return top 5 results
+            return unique_results[:5]
         else:
-            print(f"❌ No images found for {species_name}")
+            print(f"❌ No images found for {species_name} with any search strategy")
             return []
 
     except Exception as e:
@@ -121,7 +148,7 @@ def main():
         {
             'name': 'Gray Wolf',
             'filename': '../output/images/gray_wolf.jpg',
-            'search_terms': ['Canis lupus', 'gray wolf', 'grey wolf', 'wolf portrait']
+            'search_terms': ['Canis lupus', 'gray wolf', 'grey wolf', 'wolf', 'timber wolf', 'wolf portrait', 'wolf animal']
         },
         {
             'name': 'Coyote',

@@ -45,7 +45,7 @@ def check_prerequisites():
         'torch',
         'torchvision',
         'transformers',
-        'pillow',
+        'PIL',  # pillow is imported as PIL
         'matplotlib',
         'networkx',
         'seaborn',
